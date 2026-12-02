@@ -135,7 +135,8 @@ console.log("OK: aorist pattern groups, selected cards, hidden answer, pronuncia
 
 fixture["question-forms"] = JSON.parse(fs.readFileSync(path.join(root, "data/question-forms.json"), "utf8"));
 run('openCategory("question-forms"); openQuizSetup()');
-assert.equal(run('state.deck.length'), 19);
+assert.equal(run('state.deck.length'), 9);
+assert.ok(run('state.deck.some(card => card.greek === "ποιος / ποια / ποιο" && card.members.length === 7)'));
 assert.ok(run('state.quizScope.some(item => item.card.greek === "ποιον")'));
 assert.ok(run('eligibleQuizItems(state.quizScope).some(item => item.card.greek === "πώς")'));
 run('state.selectedCards = new Set(["question-form-04"]); openQuizSetup(true)');
@@ -148,7 +149,7 @@ assert.match(element("quiz-feedback").textContent, /ποιον/);
 assert.ok(run('progress.practice["question-form-04"].lastCorrect === false'));
 assert.ok(run('getDeck("mistakes").some(card => card.id === "question-form-04")'));
 run('state.listQuery = "ποιον"');
-assert.ok(run('visibleWordList().visible.some(card => card.id === "question-form-04")'));
+assert.ok(run('visibleWordList().visible.some(card => card.greek === "ποιον")'));
 console.log("OK: question forms, selected word, translation choices, reverse self-assessment, search and restore");
 
 fixture["quantity-drills"] = JSON.parse(fs.readFileSync(path.join(root, "data/quantity-drills.json"), "utf8"));
@@ -164,3 +165,17 @@ assert.equal(run('state.quizSpokenText'), "Έχω πολλή δουλειά.");
 assert.ok(run('getDeck("mistakes").some(card => card.id === "quantity-drill-02")'));
 assert.ok(run('progress.practice["quantity-drill-02"].lastCorrect === false'));
 console.log("OK: quantity cloze, one selected item, answer explanation, audio and restore");
+run('openCategory("dictionary"); state.listQuery = "ποιον"');
+assert.ok(run('visibleWordList().visible.some(card => card.id === "word-20261118034" && card.note.includes("Ποιοι ήρθαν;"))'));
+run('openCategory("question-forms"); state.selectedCards = new Set(["question-form-01"]); openQuizSetup(true)');
+assert.equal(run('state.quizScope.length'), 7);
+fixture["similar-drills"] = JSON.parse(fs.readFileSync(path.join(root, "data/similar-drills.json"), "utf8"));
+run('openCategory("similar-drills"); state.selectedCards = new Set(["similar-drill-1"]); openQuizSetup(true); beginQuiz()');
+assert.equal(run('state.quizDeck.length'), 1);
+assert.match(element("quiz-options").innerHTML, /ούρα/);
+run('answerQuiz({dataset:{correct:"false"},classList:{add(){}}}); restoreQuiz("choice")');
+assert.match(element("quiz-note").textContent, /очереди/);
+assert.equal(run('state.quizSpokenText'), "Περιμένω στην ουρά του ταμείου.");
+assert.ok(run('progress.practice["similar-drill-1"].lastCorrect === false'));
+assert.ok(run('getDeck("past-conjugations").some(card => card.forms?.["αυτός / αυτή / αυτό"] === "έβρεξε")'));
+console.log("OK: grouped question lookup and selection, similar-word drill and restore, rain aorist");

@@ -1,5 +1,485 @@
 [
   {
+    "id": "word-20261202l1",
+    "greek": "το δίπλωμα / τα διπλώματα",
+    "russian": "диплом / удостоверение",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-abstract"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "singular": "δίπλωμα",
+        "plural": "διπλώματα"
+      }
+    ],
+    "new": true,
+    "note": "δίπλωμα οδήγησης — водительские права; πτυχίο — обычно диплом об образовании.",
+    "examples": [
+      {
+        "greek": "Έχω δίπλωμα οδήγησης.",
+        "russian": "У меня есть водительские права."
+      }
+    ]
+  },
+  {
+    "id": "word-20261202l2",
+    "greek": "η ρίζα / οι ρίζες",
+    "russian": "корень",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-abstract"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "ρίζα",
+        "plural": "ρίζες"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Το δέντρο έχει βαθιές ρίζες.",
+        "russian": "У дерева глубокие корни."
+      }
+    ]
+  },
+  {
+    "id": "word-20261202l3",
+    "greek": "η υγεία",
+    "russian": "здоровье",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-abstract"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "υγεία"
+      }
+    ],
+    "new": true,
+    "note": "В тостах обычно: στην υγειά μας!",
+    "examples": [
+      {
+        "greek": "Η υγεία είναι σημαντική.",
+        "russian": "Здоровье важно."
+      }
+    ]
+  },
+  {
+    "id": "word-20261202l4",
+    "greek": "η λέξη / οι λέξεις",
+    "russian": "слово",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-abstract"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "λέξη",
+        "plural": "λέξεις"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Δεν καταλαβαίνω αυτή τη λέξη.",
+        "russian": "Я не понимаю это слово."
+      }
+    ]
+  },
+  {
+    "id": "word-20261202l5",
+    "greek": "ο λόγος / οι λόγοι",
+    "russian": "причина / речь",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-abstract"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "masculine",
+        "singular": "λόγος",
+        "plural": "λόγοι"
+      }
+    ],
+    "new": true,
+    "note": "οι λόγοι — причины или речи, τα λόγια — сказанные слова.",
+    "examples": [
+      {
+        "greek": "Ποιος είναι ο λόγος;",
+        "russian": "В чём причина?"
+      }
+    ]
+  },
+  {
+    "id": "word-20261202l6",
+    "greek": "τα λόγια",
+    "russian": "слова / сказанное",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-abstract"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "plural": "λόγια"
+      }
+    ],
+    "new": true,
+    "note": "Связано с ο λόγος, но τα λόγια не значит «причины».",
+    "examples": [
+      {
+        "greek": "Θυμάμαι τα λόγια σου.",
+        "russian": "Я помню твои слова."
+      }
+    ]
+  },
+  {
+    "id": "word-20261202l7",
+    "greek": "η σειρά / οι σειρές",
+    "russian": "очередность / ряд / серия",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-abstract"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "σειρά",
+        "plural": "σειρές"
+      }
+    ],
+    "new": true,
+    "note": "Η ουρά — очередь людей; η σειρά μου — моя очередь действовать.",
+    "examples": [
+      {
+        "greek": "Τώρα είναι η σειρά μου.",
+        "russian": "Теперь моя очередь."
+      }
+    ]
+  },
+  {
+    "id": "word-20261202l8",
+    "greek": "τα ούρα",
+    "russian": "моча",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-abstract"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "plural": "ούρα"
+      }
+    ],
+    "new": true,
+    "note": "Не путать с η ουρά — очередь / хвост.",
+    "examples": [
+      {
+        "greek": "Ο γιατρός ζήτησε εξέταση ούρων.",
+        "russian": "Врач попросил сделать анализ мочи."
+      }
+    ]
+  },
+  {
+    "id": "word-20261202l9",
+    "greek": "το κτήνος / τα κτήνη",
+    "russian": "зверь / скот",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-abstract"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "singular": "κτήνος",
+        "plural": "κτήνη"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Στο παραμύθι υπήρχε ένα τρομερό κτήνος.",
+        "russian": "В сказке был страшный зверь."
+      }
+    ]
+  },
+  {
+    "id": "word-20261202l10",
+    "greek": "η κούκλα / οι κούκλες",
+    "russian": "кукла",
+    "topic": "objects",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "objects-daily"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "κούκλα",
+        "plural": "κούκλες"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Το παιδί παίζει με την κούκλα του.",
+        "russian": "Ребёнок играет со своей куклой."
+      }
+    ]
+  },
+  {
+    "id": "word-20261202l11",
+    "greek": "ο λαγός / οι λαγοί",
+    "russian": "заяц",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-abstract"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "masculine",
+        "singular": "λαγός",
+        "plural": "λαγοί"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Τρέχει σαν λαγός.",
+        "russian": "Он бежит как заяц."
+      }
+    ]
+  },
+  {
+    "id": "word-20261202l13",
+    "greek": "ο συγγενής / οι συγγενείς",
+    "russian": "родственник",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-abstract"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "masculine",
+        "singular": "συγγενής",
+        "plural": "συγγενείς"
+      }
+    ],
+    "new": true,
+    "note": "Также η συγγενής — родственница.",
+    "examples": [
+      {
+        "greek": "Ήρθαν όλοι οι συγγενείς μας.",
+        "russian": "Пришли все наши родственники."
+      }
+    ]
+  },
+  {
+    "id": "word-20261202l14",
+    "greek": "το γένος / τα γένη",
+    "russian": "род / происхождение",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-abstract"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "singular": "γένος",
+        "plural": "γένη"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Ποιο είναι το γένος αυτής της λέξης;",
+        "russian": "Какого рода это слово?"
+      }
+    ]
+  },
+  {
+    "id": "word-20261202l15",
+    "greek": "το μέρος / τα μέρη",
+    "russian": "место / часть",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-abstract"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "singular": "μέρος",
+        "plural": "μέρη"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Μου αρέσει αυτό το μέρος.",
+        "russian": "Мне нравится это место."
+      }
+    ]
+  },
+  {
+    "id": "word-20261202l16",
+    "greek": "το τρόφιμο / τα τρόφιμα",
+    "russian": "продукт питания",
+    "topic": "food",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "food-staples"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "singular": "τρόφιμο",
+        "plural": "τρόφιμα"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Αγοράζουμε τρόφιμα για την εβδομάδα.",
+        "russian": "Мы покупаем продукты на неделю."
+      }
+    ]
+  },
+  {
+    "id": "word-20261202l17",
+    "greek": "η ζήτηση",
+    "russian": "спрос",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-abstract"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "ζήτηση"
+      }
+    ],
+    "new": true,
+    "note": "ζητάω — просить / запрашивать.",
+    "examples": [
+      {
+        "greek": "Η ζήτηση για εισιτήρια είναι μεγάλη.",
+        "russian": "Спрос на билеты высокий."
+      }
+    ]
+  },
+  {
+    "id": "word-20261202l18",
+    "greek": "το γάβγισμα / τα γαβγίσματα",
+    "russian": "лай",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-abstract"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "singular": "γάβγισμα",
+        "plural": "γαβγίσματα"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Άκουσα το γάβγισμα του σκύλου.",
+        "russian": "Я услышал лай собаки."
+      }
+    ]
+  },
+  {
+    "id": "word-20261202-posos",
+    "greek": "πόσος / πόση / πόσο",
+    "russian": "сколько?",
+    "topic": "other",
+    "partOfSpeech": "pronoun",
+    "collectionIds": [
+      "other-pronouns"
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Πόσα βιβλία έχεις;",
+        "russian": "Сколько у тебя книг?"
+      }
+    ]
+  },
+  {
+    "id": "word-20261202-quick",
+    "greek": "γρήγορος / γρήγορη / γρήγορο",
+    "russian": "быстрый",
+    "topic": "other",
+    "partOfSpeech": "adjective",
+    "collectionIds": [
+      "other-description"
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Ο λαγός είναι γρήγορος.",
+        "russian": "Заяц быстрый."
+      }
+    ]
+  },
+  {
+    "id": "word-20261202-slow",
+    "greek": "αργός / αργή / αργό",
+    "russian": "медленный",
+    "topic": "other",
+    "partOfSpeech": "adjective",
+    "collectionIds": [
+      "other-description"
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Το λεωφορείο είναι αργό.",
+        "russian": "Автобус медленный."
+      }
+    ]
+  },
+  {
     "id": "word-20261127related1",
     "greek": "η γέννηση / οι γεννήσεις",
     "russian": "рождение",
@@ -19736,8 +20216,8 @@
   },
   {
     "id": "word-20261110008",
-    "greek": "οι γονείς",
-    "russian": "родители",
+    "greek": "ο γονέας / οι γονείς",
+    "russian": "родитель / родители",
     "topic": "people",
     "partOfSpeech": "noun",
     "collectionIds": [
@@ -19747,6 +20227,7 @@
       {
         "key": "main",
         "gender": "masculine",
+        "singular": "γονέας",
         "plural": "γονείς"
       }
     ],
@@ -19755,6 +20236,10 @@
       {
         "greek": "Οι γονείς μου μένουν στην Αθήνα.",
         "russian": "Мои родители живут в Афинах."
+      },
+      {
+        "greek": "Κάθε γονέας μπορεί να έρθει.",
+        "russian": "Каждый родитель может прийти."
       }
     ]
   },
