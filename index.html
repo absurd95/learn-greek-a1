@@ -72,6 +72,14 @@
       <div id="word-pos-filter" class="word-pos-filter hidden" aria-label="Часть речи"></div>
       <div id="situation-type-filter" class="word-pos-filter hidden" aria-label="Вид материала"></div>
       <p id="study-progress" class="word-list-summary"></p>
+      <section id="adverb-topics" class="hidden adverb-topics" aria-label="Темы наречий">
+        <div id="adverb-topic-buttons" class="adverb-topic-buttons"></div>
+        <div class="adverb-practice">
+          <strong id="adverb-practice-title"></strong>
+          <p id="adverb-practice-examples"></p>
+          <button type="button" id="adverb-practice-start">Тренировать в контексте · 5 заданий</button>
+        </div>
+      </section>
       <button id="study-list-quiz" type="button" class="hidden">Тест по этому набору</button>
       <div id="empty-state" class="empty hidden">В этом разделе пока нет карточек.</div>
       <div id="word-list-panel" class="word-list-panel hidden">
@@ -157,7 +165,7 @@
       <div class="quiz-panel quiz-setup-panel">
         <label>Режим <select id="quiz-kind"><option value="choice">Выбор перевода</option><option value="self">Знаю / Не знаю</option><option id="quiz-write-option" value="write">Вспомни и напиши</option></select></label>
         <label id="quiz-past-forms-setting" class="hidden">Формы <select id="quiz-past-forms"><option value="first">Первое лицо аориста</option><option value="all">Все формы прошедшего</option></select></label>
-        <label>Количество вопросов <select id="quiz-limit"><option value="10">10</option><option value="20">20</option><option value="all">Все</option></select></label>
+        <label>Количество вопросов <select id="quiz-limit"><option value="5">5</option><option value="10" selected>10</option><option value="20">20</option><option value="all">Все</option></select></label>
         <label id="quiz-direction-setting">Направление <select id="quiz-mode"><option value="el-ru">Греческий → русский</option><option value="ru-el">Русский → греческий</option><option value="mixed">Смешанное</option></select></label>
         <label id="quiz-pool-setting">Материал <select id="quiz-pool"><option value="all">Все карточки</option><option value="mistakes">Ошибки</option><option value="unpracticed">Ещё не тренировались</option></select></label>
         <p id="quiz-setup-summary" class="note"></p>

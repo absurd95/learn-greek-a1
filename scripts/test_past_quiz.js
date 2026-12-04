@@ -199,3 +199,19 @@ assert.deepEqual(Array.from(run('state.quizScope.map(quizKey)')), ["question-for
 run('var table = fixture["past-conjugations"].find(c => c.forms["εγώ"] && c.forms["εσύ"]); progress.practice[table.id + ":εγώ"] = {lastCorrect:false}; progress.practice[table.id + ":εσύ"] = {lastCorrect:true}; updateMistake(table)');
 assert.ok(run('progress.mistakes.includes(table.id)'));
 console.log("OK: written answers, daily direction and scheduling, fresh contexts, filtered batches and unresolved form errors");
+
+fixture["adverb-drills"] = JSON.parse(fs.readFileSync(path.join(root, "data/adverb-drills.json"), "utf8"));
+run('openCategory("adverbs")');
+assert.equal(run('adverbTopicFor(state.deck.find(card => card.greek === "Σχεδόν πάντα"))'), "frequency");
+assert.equal(run('adverbTopicFor(state.deck.find(card => card.greek === "κοντά σε"))'), "place");
+assert.equal(run('adverbTopicFor(state.deck.find(card => card.greek === "πολύ"))'), "degree");
+assert.equal(run('adverbPracticeCards("time").length'), 6);
+assert.equal(run('adverbPracticeCards("place").length'), 7);
+assert.ok(run('adverbPracticeCards("degree").every(card => card.type === "quantity-drills")'));
+run('state.category = "adverb-drills"; var drills = adverbPracticeCards("time").map(card => ({card})); state.quizKind = "choice"; state.quizCandidatePool = drills; startQuiz(drills, drills, [], "el-ru")');
+assert.equal(run('state.quizDeck.length'), 5);
+run('state.quizCandidatePool = drills; startQuiz([drills[0]], [drills[0]], [], "el-ru"); answerQuiz({dataset:{correct:"false"},classList:{add(){}}}); restoreQuiz("choice"); finishQuiz()');
+assert.match(element("quiz-note").textContent, /Πότε/);
+assert.ok(run('relatedClozeItems().some(item => item.card.id === "adverb-drill-2")'));
+assert.ok(run('dueDailyItems(dailyItems(), "ru-el").some(item => item.card.id === "adverb-drill-1")'));
+console.log("OK: adverb topic filters, five-question practice, new contexts and daily review");
