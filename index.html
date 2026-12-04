@@ -155,11 +155,11 @@
     <section id="quiz-setup" class="screen" aria-labelledby="quiz-setup-title">
       <div class="section-heading"><button class="back-button" type="button" data-go="study">← Карточки</button><div><p class="eyebrow">Перед тестом</p><h2 id="quiz-setup-title">Настройка занятия</h2></div></div>
       <div class="quiz-panel quiz-setup-panel">
-        <label>Режим <select id="quiz-kind"><option value="choice">Выбор перевода</option><option value="self">Знаю / Не знаю</option></select></label>
+        <label>Режим <select id="quiz-kind"><option value="choice">Выбор перевода</option><option value="self">Знаю / Не знаю</option><option id="quiz-write-option" value="write">Вспомни и напиши</option></select></label>
         <label id="quiz-past-forms-setting" class="hidden">Формы <select id="quiz-past-forms"><option value="first">Первое лицо аориста</option><option value="all">Все формы прошедшего</option></select></label>
         <label>Количество вопросов <select id="quiz-limit"><option value="10">10</option><option value="20">20</option><option value="all">Все</option></select></label>
         <label id="quiz-direction-setting">Направление <select id="quiz-mode"><option value="el-ru">Греческий → русский</option><option value="ru-el">Русский → греческий</option><option value="mixed">Смешанное</option></select></label>
-        <label>Материал <select id="quiz-pool"><option value="all">Все карточки</option><option value="mistakes">Ошибки</option><option value="unpracticed">Ещё не тренировались</option></select></label>
+        <label id="quiz-pool-setting">Материал <select id="quiz-pool"><option value="all">Все карточки</option><option value="mistakes">Ошибки</option><option value="unpracticed">Ещё не тренировались</option></select></label>
         <p id="quiz-setup-summary" class="note"></p>
         <button id="quiz-start" type="button">Начать тест</button>
       </div>
@@ -190,7 +190,7 @@
 
     <section id="quiz-result" class="screen" aria-labelledby="quiz-result-title">
       <div class="section-heading"><div><p class="eyebrow">Занятие завершено</p><h2 id="quiz-result-title">Результат</h2></div></div>
-      <div class="quiz-panel"><p id="quiz-result-score" class="result-score"></p><div id="quiz-result-errors"></div><div class="result-actions"><button id="quiz-retry" type="button">Повторить ошибки</button><button id="quiz-more" type="button">Следующие 10</button><button id="quiz-topics" type="button" class="secondary">К выбору темы</button></div></div>
+      <div class="quiz-panel"><p id="quiz-result-score" class="result-score"></p><p id="quiz-result-breakdown" class="note"></p><div id="quiz-result-errors"></div><div class="result-actions"><button id="quiz-retry" type="button">Повторить ошибки</button><button id="quiz-related" type="button" class="hidden">Новые примеры</button><button id="quiz-more" type="button">Следующие 10</button><button id="quiz-topics" type="button" class="secondary">К выбору темы</button></div></div>
     </section>
 
     <section id="grammar" class="screen grammar-screen" aria-labelledby="grammar-title">

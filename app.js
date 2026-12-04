@@ -265,6 +265,7 @@ function renderDashboard() {
   $("progress-copy").textContent = `${learnedCount} из ${all.length} карточек уже просмотрено`;
   $("progress-bar").style.width = `${all.length ? learnedCount / all.length * 100 : 0}%`;
   const sections = [
+    ["daily-review", "Повторить сегодня", "↻", "До 10 заданий"],
     ["new", "Новые", "＋", getDeck("new").length],
     ["dictionary", "Словарь", "Α↔Я", getDeck("dictionary").length],
     ["passive-a2", "Глаголы на -μαι · A2", "-μαι", getDeck("passive-a2").length],
@@ -353,6 +354,7 @@ function renderSituationFilter() {
 function situationDeckForAll() { const prior = state.situationType; state.situationType = "all"; const cards = situationDeck(); state.situationType = prior; return cards; }
 
 function openCategory(category) {
+  if (category === "daily-review") { openDailyReview(); return; }
   stopSpeaking();
   resetCardSelection();
   state.category = category; state.wordTopic = null; state.selectedCollections.clear(); state.wordPartOfSpeech = "all"; state.deck = getDeck(category); state.index = 0; state.revealed = false; state.listMode = category === "dictionary"; state.listQuery = ""; state.expandedConjugations.clear();
@@ -501,6 +503,8 @@ function openQuizSetup(selectedOnly = false) {
 }
 function updateQuizSetup() {
   const self = $("quiz-kind").value === "self";
+  const daily = state.category === "daily-review";
+  const write = $("quiz-kind").value === "write";
   const past = state.category === "past-conjugations";
   const firstOnly = past && $("quiz-past-forms").value === "first";
   $("quiz-past-forms-setting").classList.toggle("hidden", !past);
@@ -508,47 +512,122 @@ function updateQuizSetup() {
   const patternMode = state.category === AORIST_PATTERN_CATEGORY;
   const patternIds = patternMode ? Array.from($("quiz-aorist-patterns").querySelectorAll("input:checked"), input => input.value) : [];
   state.quizCandidatePool = patternMode ? aoristPatternDeck(material, patternIds).map(card => ({ card, patternRecall: true })) : quizItems(self ? material : quizMaterialCards(material));
+  if (daily) state.quizCandidatePool = dailyItems();
+  $("quiz-write-option").hidden = isAoristRecall() || isCloze(state.category);
   if (firstOnly) state.quizCandidatePool = state.quizCandidatePool.filter(item => item.pronoun === firstPersonOrImpersonal(item.card));
   state.quizScope = state.quizSelectedOnly ? state.quizCandidatePool.filter(item => state.selectedCards.has(item.card.id) || state.deck.some(card => state.selectedCards.has(card.id) && card.members?.some(member => member.id === item.card.id))) : state.quizCandidatePool;
-  $("quiz-direction-setting").classList.toggle("hidden", isAoristRecall() || isCloze(state.category));
+  $("quiz-direction-setting").classList.toggle("hidden", write || isAoristRecall() || isCloze(state.category));
+  $("quiz-pool-setting").classList.toggle("hidden", daily);
   $("quiz-kind").disabled = isAoristRecall() || isCloze(state.category);
-  const eligible = self ? state.quizScope.length : eligibleQuizItems(state.quizScope, state.quizCandidatePool).length;
+  const eligible = self || write ? state.quizScope.length : eligibleQuizItems(state.quizScope, state.quizCandidatePool).length;
   $("quiz-setup-summary").textContent = `${state.quizSelectedOnly ? "Выбранные карточки. " : ""}${eligible} доступных вопросов из ${state.quizScope.length}${self ? "; самооценка: перевод показывается после ответа." : `; ${state.quizScope.length - eligible} исключено: нет однозначно неверного варианта в разделе.`} Поиск в списке на тест не влияет.`;
+}
+// Daily review keeps recognition and production apart; older progress stays intact.
+function dailyMetricKey(item, direction) { return `daily:${quizKey(item)}:${direction}`; }
+function dailyItems() {
+  const cards = allCards();
+  return [...cards.filter(card => (card.type === "words" && card.partOfSpeech !== "numeral") || card.type === "verbs").map(card => ({card})),
+    ...cards.filter(card => card.type === "past-conjugations" && card.tense === "aorist").flatMap(card => {
+      const pronoun = firstPersonOrImpersonal(card);
+      return pronoun && card.russianForms?.[pronoun] ? [{card, pronoun, form: card.forms[pronoun], russian: card.russianForms[pronoun]}] : [];
+    })];
+}
+function openDailyReview() {
+  openCategory("words");
+  state.category = "daily-review";
+  state.deck = dailyItems().map(item => item.card);
+  openQuizSetup();
+  $("quiz-limit").value = "10";
+  $("quiz-kind").value = "write";
+  $("quiz-mode").value = "ru-el";
+  $("quiz-pool").value = "all";
+  updateQuizSetup();
+}
+function dueDailyItems(items, direction, now = Date.now()) {
+  return items.filter(item => {
+    const m = progress.practice[dailyMetricKey(item, direction)];
+    return !m || (Date.parse(m.lastAt) || 0) + (m.lastCorrect ? [1,3,7,14,30][Math.min(4, (m.streak || 1) - 1)] * 86400000 : 600000) <= now;
+  }).sort((a,b) => Number(Boolean(progress.practice[dailyMetricKey(b,direction)])) - Number(Boolean(progress.practice[dailyMetricKey(a,direction)])));
+}
+function updateMistake(card) {
+  const unresolved = Object.entries(progress.practice).some(([key, result]) => (key === card.id || key.startsWith(`${card.id}:`)) && result.lastCorrect === false);
+  progress.mistakes = progress.mistakes.filter(id => id !== card.id);
+  if (unresolved) progress.mistakes.push(card.id);
 }
 function saveQuizSession() { localStorage.setItem(quizStorage(), JSON.stringify(state.session)); renderDashboard(); }
 function startQuiz(items, scope = state.quizScope, previousSeen = [], mode = $("quiz-mode").value) {
   const limit = $("quiz-limit").value === "all" ? items.length : Number($("quiz-limit").value);
   const candidates = state.quizCandidatePool.length ? state.quizCandidatePool : scope;
-  const pool = state.quizKind === "self" ? scope : eligibleQuizItems(scope, candidates);
+  const pool = state.quizKind !== "choice" ? scope : eligibleQuizItems(scope, candidates);
   const allowed = new Set(pool.map(quizKey));
-  const selected = shuffle(items.filter(item => allowed.has(quizKey(item)))).slice(0, limit);
+  const selected = (state.category === "daily-review" ? items.filter(item => allowed.has(quizKey(item))) : shuffle(items.filter(item => allowed.has(quizKey(item))))).slice(0, limit);
   const skipped = items.length - items.filter(item => allowed.has(quizKey(item))).length;
   if (!selected.length) { $("quiz-setup-summary").textContent = items.length ? `Нет однозначных вопросов. Исключено: ${skipped}. Расширьте раздел или подборку.` : "Нет карточек для выбранного фильтра. Выберите другой материал или отметьте больше слов."; showScreen("quiz-setup"); return; }
   const recall = isAoristRecall() || isCloze(state.category);
-  state.quizMode = !recall && ["el-ru", "ru-el", "mixed"].includes(mode) ? mode : "el-ru";
-  document.querySelector("#quiz .back-button").dataset.go = "study";
-  if (!recall) localStorage.setItem(quizDirectionStorage(state.quizKind), state.quizMode);
+  state.quizMode = state.quizKind === "write" ? "ru-el" : !recall && ["el-ru", "ru-el", "mixed"].includes(mode) ? mode : "el-ru";
+  document.querySelector("#quiz .back-button").dataset.go = state.category === "daily-review" ? "dashboard" : "study";
+  if (!recall && state.quizKind !== "write" && state.category !== "daily-review") localStorage.setItem(quizDirectionStorage(state.quizKind), state.quizMode);
   state.session = { id: `${Date.now()}-${Math.random().toString(36).slice(2)}`, kind: state.quizKind, keys: selected.map(quizKey), scopeKeys: scope.map(quizKey), candidateKeys: candidates.map(quizKey), seen: previousSeen, answers: [], index: 0, mode: state.quizMode, category: state.category, skipped };
   state.quizDeck = selected; state.quizIndex = 0; state.quizScope = scope; saveQuizSession(); showScreen("quiz"); renderQuestion();
 }
 function beginQuiz() {
-  state.quizKind = $("quiz-kind").value === "self" ? "self" : "choice";
+  state.quizKind = ["self","write"].includes($("quiz-kind").value) ? $("quiz-kind").value : "choice";
+  if (state.category === "daily-review") {
+    const direction = state.quizKind !== "write" && $("quiz-mode").value === "el-ru" ? "el-ru" : "ru-el";
+    const items = dueDailyItems(shuffle(state.quizScope), direction);
+    if (!items.length) { $("quiz-setup-summary").textContent = "На сегодня в этом направлении всё повторено."; return; }
+    startQuiz(items, items, [], direction); return;
+  }
   const pool = state.quizScope;
   const choice = $("quiz-pool").value;
   const items = pool.filter(item => choice === "all" || (choice === "mistakes" ? progress.practice[quizKey(item)]?.lastCorrect === false : !progress.practice[quizKey(item)]?.answers));
-  startQuiz(items, state.quizKind === "self" ? items : pool);
+  startQuiz(items, items);
 }
 function restoreQuiz(kind = "choice") {
   state.quizKind = kind; const storage = quizStorage();
   let savedSession; try { savedSession = JSON.parse(localStorage.getItem(storage)); } catch { return; }
   if (!savedSession?.keys?.length) return;
+  if (kind === "choice" && savedSession.kind === "write") state.quizKind = "write";
   const source = isConjugationCategory(savedSession.category) ? allCards().filter(card => card.type === "conjugations" || card.type === "past-conjugations").flatMap(card => Object.entries(card.forms || {}).map(([pronoun, form]) => ({ card, pronoun, form, russian: card.russianForms?.[pronoun] })).filter(item => item.russian)) : [...allCards(), ...questionFormCards(), ...quantityDrillCards(), ...similarDrillCards()].map(card => ({ card, patternRecall: savedSession.category === AORIST_PATTERN_CATEGORY }));
-  const byKey = new Map(source.map(item => [quizKey(item), item]));
+  const byKey = new Map((savedSession.category === "daily-review" ? dailyItems() : source).map(item => [quizKey(item), item]));
   const deck = savedSession.keys.map(key => byKey.get(key));
   if (deck.some(item => !item)) { localStorage.removeItem(storage); alert("Словарь обновился, часть вопросов исчезла. Выберите тему заново."); renderDashboard(); return; }
   savedSession.mode = !isAoristRecall(savedSession.category) && ["el-ru", "ru-el", "mixed"].includes(savedSession.mode) ? savedSession.mode : "el-ru";
   state.session = savedSession; state.quizDeck = deck; state.quizScope = savedSession.scopeKeys.map(key => byKey.get(key)).filter(Boolean); state.quizCandidatePool = (savedSession.candidateKeys || savedSession.scopeKeys).map(key => byKey.get(key)).filter(Boolean); state.quizMode = savedSession.mode; state.quizIndex = savedSession.index;
   state.category = savedSession.category; state.deck = [...new Map(state.quizScope.map(item => [item.card.id, item.card])).values()]; $("quiz-mode").value = savedSession.mode; document.querySelector("#quiz .back-button").dataset.go = "dashboard"; showScreen("quiz"); renderQuestion();
+}
+function writtenMatch(value, expected) {
+  const clean = s => s.normalize("NFC").toLocaleLowerCase("el").replace(/[.!?;·]+$/u, "").trim().replace(/\s+/gu, " ");
+  const input = clean(value.trim());
+  const variants = expected.split(/\s*[/·]\s*/u).flatMap(form => [form.replace(/\([^)]*\)/gu, ""), form.replace(/[()]/gu, "")]).map(clean).filter(Boolean);
+  if (!input) return "wrong";
+  if (variants.includes(input)) return "correct";
+  const withoutTonos = s => s.normalize("NFD").replace(/\u0301/gu, "");
+  return variants.some(s => withoutTonos(s) === withoutTonos(input)) ? "accent" : "wrong";
+}
+function renderWrittenQuestion(item) {
+  const saved = state.session.answers[state.quizIndex];
+  const answer = item.pronoun ? item.form : item.card.greek;
+  const cue = item.pronoun && item.card.type === "past-conjugations" ? ` · Аорист: ${item.card.greek}` : "";
+  state.answered = Boolean(saved); state.quizAnswer = answer; state.quizSpokenText = saved ? answer : "";
+  $("quiz-title").textContent = "Вспомни и напиши";
+  $("quiz-question").textContent = (item.pronoun ? item.russian : item.card.russian) + cue;
+  $("quiz-question").classList.add("quiz-russian-prompt");
+  $("quiz-direction").classList.add("hidden"); $("quiz-favorite-button").classList.add("hidden");
+  $("quiz-speak-button").classList.toggle("hidden", !saved);
+  $("quiz-next").classList.toggle("hidden", !saved);
+  $("quiz-counter").textContent = `${state.quizIndex + 1} / ${state.quizDeck.length}`;
+  $("quiz-note").textContent = saved ? item.card.note || "" : "";
+  $("quiz-note").classList.toggle("hidden", !$("quiz-note").textContent);
+  $("quiz-feedback").textContent = !saved ? "" : saved.correct ? `Верно: ${answer}` : saved.written === "accent" ? `Форма верная, проверьте ударение: ${answer}` : `Ответ: ${answer}`;
+  $("quiz-options").innerHTML = saved ? "" : '<form id="written-form"><label>Ответ по-гречески <input id="written-answer" autocomplete="off" autocapitalize="off" spellcheck="false" required></label> <button type="submit">Проверить</button> <button type="button" id="written-hint" class="secondary">Показать ответ</button></form>';
+}
+function submitWritten(value) {
+  if (state.answered || state.quizKind !== "write") return;
+  const mark = writtenMatch(value, state.quizAnswer);
+  answerQuiz({dataset:{correct:String(mark === "correct")},classList:{add(){}}});
+  state.session.answers[state.quizIndex].written = mark;
+  saveQuizSession(); renderQuestion();
 }
 function renderQuestion() {
   const item = state.quizDeck[state.quizIndex]; if (!item) return;
@@ -566,6 +645,7 @@ function renderQuestion() {
     return;
   }
   if (state.quizKind === "self") { renderSelfQuestion(); return; }
+  if (state.quizKind === "write") { renderWrittenQuestion(item); return; }
   $("quiz-favorite-button").classList.add("hidden"); $("quiz-note").classList.add("hidden");
   $("quiz-question").classList.remove("quiz-russian-prompt");
   const direction = quizDirectionAt(state.quizIndex);
@@ -594,7 +674,11 @@ function answerQuiz(button) {
   document.querySelectorAll(".quiz-option").forEach(option => { option.disabled = true; if (option.dataset.correct === "true") option.classList.add("correct"); });
   const previous = progress.practice[key] || { answers: 0, correct: 0 };
   progress.practice[key] = { answers: previous.answers + 1, correct: previous.correct + Number(correct), lastCorrect: correct, lastAt: new Date().toISOString() };
-  if (correct) progress.mistakes = progress.mistakes.filter(id => id !== item.card.id); else if (!progress.mistakes.includes(item.card.id)) progress.mistakes.push(item.card.id);
+  updateMistake(item.card);
+  if (state.category === "daily-review") {
+    const metric = dailyMetricKey(item, quizDirectionAt(state.quizIndex)), prior = progress.practice[metric];
+    progress.practice[metric] = {lastCorrect:correct, lastAt:new Date().toISOString(), streak:correct ? (prior?.streak || 0) + 1 : 0};
+  }
   state.session.answers[state.quizIndex] = { key, correct }; state.session.seen = [...new Set([...state.session.seen, key])];
   saveProgress(); saveQuizSession();
   $("quiz-feedback").textContent = correct ? "Верно! Μπράβο!" : `Правильный ответ: ${state.quizAnswer}`;
@@ -643,17 +727,34 @@ function answerSelfQuiz(correct) {
   progress.practice[key] = { ...previous, answers: previous.answers + Number(!priorAnswer), correct: previous.correct + delta,
     ...(isLatest ? { lastCorrect: correct, lastAt: new Date().toISOString(), lastSource: "self", lastEventId: eventId } : {}) };
   if (isLatest) {
-    const otherFormWrong = item.pronoun && Object.entries(progress.practice).some(([formKey, metric]) => formKey.startsWith(`${item.card.id}:`) && metric.lastCorrect === false);
-    if (correct && !otherFormWrong) progress.mistakes = progress.mistakes.filter(id => id !== item.card.id);
-    else if (!progress.mistakes.includes(item.card.id)) progress.mistakes.push(item.card.id);
+    updateMistake(item.card);
+    if (state.category === "daily-review") {
+      const metric = dailyMetricKey(item, quizDirectionAt(state.quizIndex)), prior = progress.practice[metric];
+      progress.practice[metric] = {lastCorrect:correct, lastAt:new Date().toISOString(), streak:correct ? (prior?.lastEventId === eventId ? Math.max(1, prior.streak) : (prior?.streak || 0) + 1) : 0, lastEventId:eventId};
+    }
   }
   state.session.answers[state.quizIndex] = { key, correct };
   state.session.seen = [...new Set([...state.session.seen, key])];
   saveProgress(); saveQuizSession(); renderSelfQuestion();
 }
+function relatedClozeItems() {
+  const mistakes = new Set(state.session.answers.filter(answer => !answer.correct).map(answer => answer.key));
+  const types = new Set(state.quizDeck.filter(item => mistakes.has(quizKey(item)) && isCloze(item.card.type)).map(item => item.card.type));
+  const answers = new Set(state.quizDeck.filter(item => mistakes.has(quizKey(item))).map(item => `${item.card.type}:${item.card.russian}`));
+  const seen = new Set(state.session.seen);
+  return [...quantityDrillCards(), ...similarDrillCards()].filter(card => types.has(card.type) && answers.has(`${card.type}:${card.russian}`) && !seen.has(card.id)).map(card => ({card}));
+}
 function finishQuiz() {
   const answers = state.session.answers, correct = answers.filter(answer => answer.correct).length;
   $("quiz-result-score").textContent = state.quizKind === "self" ? `Самооценка: знаю ${correct}, не знаю ${answers.length - correct}` : `${correct} из ${answers.length} · ${Math.round(correct / answers.length * 100)}%${state.session.skipped ? ` · ${state.session.skipped} исключено как неоднозначные` : ""}`;
+  const wrong = new Set(answers.filter(a => !a.correct).map(a => a.key));
+  const breakdown = {};
+  for (const item of state.quizDeck.filter(item => wrong.has(quizKey(item)))) {
+    const label = item.card.type === "past-conjugations" ? "прошедшее" : item.card.type === "question-forms" ? "вопросительные формы" : item.card.type === "quantity-drills" ? "согласование" : item.card.type === "similar-drills" ? "похожие слова" : item.pronoun ? "спряжение" : "лексика";
+    breakdown[label] = (breakdown[label] || 0) + 1;
+  }
+  $("quiz-result-breakdown").textContent = Object.entries(breakdown).length ? "Повторить: " + Object.entries(breakdown).map(([label, count]) => `${label} — ${count}`).join(" · ") : "";
+  $("quiz-related").classList.toggle("hidden", !relatedClozeItems().length);
   $("quiz-result-errors").innerHTML = answers.filter(answer => !answer.correct).map(answer => {
     const item = state.quizDeck.find(candidate => quizKey(candidate) === answer.key);
     const greek = item.pronoun ? `${item.pronoun}: ${item.form}` : isAoristRecall(state.session.category) ? `${item.card.greek} → ${item.card.forms?.["εγώ"] || item.card.forms?.["αυτός / αυτή / αυτό"] || ""}` : item.card.greek;
@@ -662,7 +763,7 @@ function finishQuiz() {
   }).join("") || (state.quizKind === "self" ? "Вы отметили все слова как знакомые." : "Ошибок нет!");
   $("quiz-retry").textContent = state.quizKind === "self" ? "Повторить незнакомые" : "Повторить ошибки";
   $("quiz-retry").classList.toggle("hidden", correct === answers.length);
-  const more = state.quizKind === "self" ? state.quizScope : eligibleQuizItems(state.quizScope, state.quizCandidatePool);
+  const more = state.quizKind !== "choice" ? state.quizScope : eligibleQuizItems(state.quizScope, state.quizCandidatePool);
   $("quiz-more").classList.toggle("hidden", !more.some(item => !state.session.seen.includes(quizKey(item))));
   localStorage.removeItem(quizStorage()); renderDashboard(); showScreen("quiz-result");
 }
@@ -845,6 +946,7 @@ function finishGame() {
 
 
 document.addEventListener("click", event => {
+  if (event.target.closest("#written-hint")) submitWritten("");
   const category = event.target.closest("[data-category]")?.dataset.category; if (category) category.startsWith("game-") ? openGameSetup(category.slice(5)) : category === "grammar" ? showScreen("grammar") : category === "words" ? renderWordTopics() : openCategory(category);
   const wordTopic = event.target.closest("[data-word-topic]")?.dataset.wordTopic; if (wordTopic) openWordTopic(wordTopic);
   const collection = event.target.closest("[data-collection]")?.dataset.collection;
@@ -911,12 +1013,25 @@ $("selection-clear").addEventListener("click", () => { state.selectedCards.clear
 $("selection-quiz").addEventListener("click", () => openQuizSetup(true));
 $("word-list").addEventListener("change", event => { const input = event.target.closest("[data-select-card]"); if (!input) return; input.checked ? state.selectedCards.add(input.dataset.selectCard) : state.selectedCards.delete(input.dataset.selectCard); renderSelectionControls(); });
 $("quiz-start").addEventListener("click", beginQuiz);
+$("quiz-options").addEventListener("submit", event => {
+  if (event.target.id !== "written-form") return;
+  event.preventDefault(); submitWritten($("written-answer").value);
+});
 $("quiz-kind").addEventListener("change", () => { $("quiz-mode").value = savedQuizDirection($("quiz-kind").value); updateQuizSetup(); });
 $("quiz-past-forms").addEventListener("change", updateQuizSetup);
 $("quiz-aorist-patterns").addEventListener("change", updateQuizSetup);
 $("quiz-mode").addEventListener("change", () => localStorage.setItem(quizDirectionStorage($("quiz-kind").value), $("quiz-mode").value));
 $("quiz-next").addEventListener("click", () => { stopSpeaking(); if (state.quizIndex + 1 >= state.quizDeck.length) finishQuiz(); else { state.quizIndex += 1; state.session.index = state.quizIndex; saveQuizSession(); renderQuestion(); } });
 $("quiz-retry").addEventListener("click", () => startQuiz(state.quizDeck.filter(item => state.session.answers.some(answer => answer.key === quizKey(item) && !answer.correct)), state.quizScope, state.session.seen, state.session.mode));
+$("quiz-related").addEventListener("click", () => {
+  const items = relatedClozeItems();
+  if (!items.length) return;
+  const seen = state.session.seen;
+  state.category = items[0].card.type; state.deck = items.map(item => item.card); state.quizKind = "choice";
+  state.quizCandidatePool = items; $("quiz-limit").value = "10";
+  startQuiz(items, items, seen, "el-ru");
+  document.querySelector("#quiz .back-button").dataset.go = "dashboard";
+});
 $("quiz-more").addEventListener("click", () => { const prior = state.session.seen; const seen = new Set(prior); $("quiz-limit").value = "10"; startQuiz(state.quizScope.filter(item => !seen.has(quizKey(item))), state.quizScope, prior, state.session.mode); });
 $("quiz-topics").addEventListener("click", () => state.category === "words" ? renderWordTopics() : showScreen("dashboard"));
 $("resume-quiz").addEventListener("click", () => restoreQuiz("choice"));
@@ -998,4 +1113,13 @@ $("game-settings").addEventListener("click", () => openGameSetup(gameKind));
 
 if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
 
-Promise.all([...SOURCES.map(async ([key,,, path]) => [key, await fetch(path).then(response => { if (!response.ok) throw new Error(path); return response.json(); })]), ...[["similar-drills", "./data/similar-drills.json"], ["quantity-drills", "./data/quantity-drills.json"], ["question-forms", "./data/question-forms.json"], ["collections", "./data/collections.json"], ["aliases", "./data/id-aliases.json"], ["situations", "./data/situations.json"], ["verbSets", "./data/verb-sets.json"]].map(async ([key, path]) => [key, await fetch(path).then(response => { if (!response.ok) throw new Error(path); return response.json(); })])]).then(entries => { const data = Object.fromEntries(entries); state.collections = data.collections; state.aliases = data.aliases; state.situations = data.situations; state.verbSets = data.verbSets; delete data.verbSets; delete data.collections; delete data.aliases; delete data.situations; state.data = data; migrateProgress(); renderDashboard(); }).catch(() => { $("category-grid").innerHTML = '<div class="empty">Не удалось загрузить словарь. Обновите страницу.</div>'; });
+async function loadCardData(path) {
+  try {
+    const response = await fetch(path);
+    if (!response.ok) throw new Error();
+    return await response.json();
+  } catch {
+    throw new Error(`Не удалось загрузить ${path.split("/").pop()}.`);
+  }
+}
+Promise.all([...SOURCES.map(async ([key,,, path]) => [key, await loadCardData(path)]), ...[["similar-drills", "./data/similar-drills.json"], ["quantity-drills", "./data/quantity-drills.json"], ["question-forms", "./data/question-forms.json"], ["collections", "./data/collections.json"], ["aliases", "./data/id-aliases.json"], ["situations", "./data/situations.json"], ["verbSets", "./data/verb-sets.json"]].map(async ([key, path]) => [key, await loadCardData(path)])]).then(entries => { const data = Object.fromEntries(entries); state.collections = data.collections; state.aliases = data.aliases; state.situations = data.situations; state.verbSets = data.verbSets; delete data.verbSets; delete data.collections; delete data.aliases; delete data.situations; state.data = data; migrateProgress(); renderDashboard(); }).catch(error => { $("category-grid").innerHTML = `<div class="empty">${escapeHTML(error.message)} Подключитесь к интернету и обновите страницу.</div>`; });

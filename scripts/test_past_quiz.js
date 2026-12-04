@@ -179,3 +179,23 @@ assert.equal(run('state.quizSpokenText'), "Περιμένω στην ουρά τ
 assert.ok(run('progress.practice["similar-drill-1"].lastCorrect === false'));
 assert.ok(run('getDeck("past-conjugations").some(card => card.forms?.["αυτός / αυτή / αυτό"] === "έβρεξε")'));
 console.log("OK: grouped question lookup and selection, similar-word drill and restore, rain aorist");
+
+assert.equal(run('writtenMatch("εβρεξε", "έβρεξε")'), "accent");
+assert.equal(run('writtenMatch("ήρθανε", "ήρθαν(ε) / ήρθαν")'), "correct");
+assert.equal(run('writtenMatch("βρέχει", "έβρεξε")'), "wrong");
+run('openDailyReview(); state.quizScope = state.quizScope.filter(i => i.form === "έβρεξε"); beginQuiz()');
+assert.equal(run('state.quizKind'), "write");
+assert.match(element("quiz-question").textContent, /Аорист: Βρέχει/);
+run('submitWritten("εβρεξε"); restoreQuiz("choice")');
+assert.match(element("quiz-feedback").textContent, /ударение/);
+assert.equal(run('dueDailyItems(state.quizDeck, "ru-el").length'), 0);
+assert.equal(run('dueDailyItems(state.quizDeck, "el-ru").length'), 1);
+assert.equal(run('dueDailyItems(state.quizDeck, "ru-el", Date.now() + 601000).length'), 1);
+run('openCategory("quantity-drills"); state.selectedCards = new Set(["quantity-drill-02"]); openQuizSetup(true); beginQuiz(); answerQuiz({dataset:{correct:"false"},classList:{add(){}}}); finishQuiz()');
+assert.ok(run('relatedClozeItems().some(item => item.card.id === "quantity-review-01")'));
+assert.match(element("quiz-result-breakdown").textContent, /согласование/);
+run('openCategory("question-forms"); openQuizSetup(); $("quiz-pool").value = "mistakes"; progress.practice["question-form-04"] = {lastCorrect:false}; beginQuiz()');
+assert.deepEqual(Array.from(run('state.quizScope.map(quizKey)')), ["question-form-04"]);
+run('var table = fixture["past-conjugations"].find(c => c.forms["εγώ"] && c.forms["εσύ"]); progress.practice[table.id + ":εγώ"] = {lastCorrect:false}; progress.practice[table.id + ":εσύ"] = {lastCorrect:true}; updateMistake(table)');
+assert.ok(run('progress.mistakes.includes(table.id)'));
+console.log("OK: written answers, daily direction and scheduling, fresh contexts, filtered batches and unresolved form errors");
