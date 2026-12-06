@@ -69,6 +69,20 @@ assert.ok(numbers.some(card => card.id === "numeral-cardinal-1000000000"));
 run('state.category = "numerals"; state.deck = getDeck("numerals");');
 assert.equal(run("state.deck.length"), 98);
 assert.ok(run('state.deck.every(card => card.partOfSpeech === "numeral")'));
+for (const category of ["dictionary", "all", "new", "words"]) {
+  run("state.category = " + JSON.stringify(category) + "; state.deck = getDeck(state.category);");
+  assert.ok(run('state.deck.every(card => card.partOfSpeech !== "numeral")'), category);
+  assert.ok(run('state.deck.some(card => card.type === "words")'), category);
+}
+// All three quiz modes must filter numbers even in a legacy mixed selection.
+for (const kind of ["choice", "self", "write"]) {
+  run('state.category = "dictionary"; state.deck = allCards(); state.quizSelectedOnly = false;');
+  element("quiz-kind").value = kind;
+  run("updateQuizSetup()");
+  assert.ok(run('state.quizScope.every(item => item.card.partOfSpeech !== "numeral")'), kind);
+  run('state.category = "numerals"; state.deck = getDeck("numerals"); updateQuizSetup();');
+  assert.equal(run("state.quizScope.length"), numbers.length, kind);
+}
 run('state.category = "words"; state.deck = getDeck("words");');
 assert.ok(run('state.deck.every(card => card.partOfSpeech !== "numeral")'));
 run('state.category = "words"; state.deck = allCards(); state.quizCandidatePool = quizItems(quizMaterialCards(state.deck));');

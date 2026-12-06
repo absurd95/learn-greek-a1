@@ -28,6 +28,85 @@ const progress = { favorites: saved.favorites || [], mistakes: saved.mistakes ||
 const $ = (id) => document.getElementById(id);
 
 function saveProgress() { localStorage.setItem("greek-a1-progress", JSON.stringify(progress)); }
+const SAVED_SETS_STORAGE = "greek-a1-saved-sets";
+function readSavedSets() {
+  try {
+    const rows = JSON.parse(localStorage.getItem(SAVED_SETS_STORAGE) || "[]");
+    if (!Array.isArray(rows)) return [];
+    return rows.filter(row => row && typeof row.id === "string" && typeof row.name === "string" &&
+      Array.isArray(row.cardIds)).map(row => ({ ...row, cardIds: [...new Set(row.cardIds.filter(id => typeof id === "string"))] }));
+  } catch { return []; }
+}
+function writeSavedSets(rows) {
+  try {
+    localStorage.setItem(SAVED_SETS_STORAGE, JSON.stringify(rows));
+    renderDashboard();
+    return true;
+  } catch {
+    $("saved-set-status").textContent = "Не удалось сохранить набор. Проверьте свободное место и доступ к хранилищу браузера.";
+    return false;
+  }
+}
+function savedSetCards(row) {
+  const ids = new Set((row?.cardIds || []).map(id => {
+    const seen = new Set();
+    while (state.aliases[id] && !seen.has(id)) { seen.add(id); id = state.aliases[id]; }
+    return id;
+  }));
+  return [...allCards(), ...questionFormCards(), ...quantityDrillCards(), ...similarDrillCards(), ...adverbDrillCards()]
+    .filter(card => ids.has(card.id));
+}
+function selectedSetIds() {
+  return [...new Set(state.deck.filter(card => state.selectedCards.has(card.id))
+    .flatMap(card => (card.members || [card]).map(member => member.id)))];
+}
+function saveSelectionSet(targetId = null) {
+  const ids = selectedSetIds();
+  if (!ids.length) { $("saved-set-status").textContent = "Сначала выберите карточки."; return; }
+  const rows = readSavedSets();
+  let row = rows.find(item => item.id === targetId);
+  if (targetId && !row) { $("saved-set-status").textContent = "Выберите набор для добавления."; return; }
+  if (!targetId) {
+    const name = $("set-name").value.trim().slice(0, 80);
+    if (!name) { $("saved-set-status").textContent = "Введите название набора."; return; }
+    row = { id: "set-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 9), name, cardIds: [] };
+    rows.push(row);
+  }
+  row.cardIds = [...new Set([...row.cardIds, ...ids])];
+  if (!writeSavedSets(rows)) return;
+  $("saved-set-status").textContent = "Сохранён набор «" + row.name + "». Карточек: " + row.cardIds.length;
+  $("set-name").value = "";
+  renderSelectionControls();
+}
+function renderSavedSets() {
+  const rows = readSavedSets();
+  $("saved-sets-list").innerHTML = rows.length ? rows.map(row => {
+    const count = savedSetCards(row).length;
+    return `<article class="saved-set-row"><label>Название набора<input maxlength="80" data-set-name="${escapeHTML(row.id)}" value="${escapeHTML(row.name)}"></label><p>${count} доступных карточек</p><div class="selection-toolbar"><button data-set-open="${escapeHTML(row.id)}" ${count ? "" : "disabled"}>Открыть и повторить</button><button data-set-rename="${escapeHTML(row.id)}">Переименовать</button><button data-set-delete="${escapeHTML(row.id)}">Удалить набор</button></div></article>`;
+  }).join("") : '<p class="note">Сохранённых наборов пока нет.</p>';
+  showScreen("saved-sets");
+}
+function openSavedSet(id) {
+  state.savedSetId = id;
+  const row = readSavedSets().find(item => item.id === id);
+  if (!row) return;
+  openCategory("saved-set");
+  state.listMode = true;
+  $("study-title").textContent = row.name;
+  $("study-back-button").dataset.go = "saved-sets";
+  renderCard();
+}
+function removeSavedSetSelection() {
+  const rows = readSavedSets();
+  const row = rows.find(item => item.id === state.savedSetId);
+  if (!row) return;
+  const removed = new Set(selectedSetIds());
+  row.cardIds = row.cardIds.filter(id => !removed.has(savedSetCards({ cardIds: [id] })[0]?.id));
+  if (!writeSavedSets(rows)) return;
+  state.deck = savedSetCards(row);
+  resetCardSelection();
+  renderCard();
+}
 function migrateProgress() {
   const canonical = key => {
     // IDs can also occur inside form, game and board metric keys.
@@ -267,6 +346,7 @@ function irregularNote(card) {
 function getDeck(category) {
   if (category === "passive-a2" || category === "passive-a2-forms") return verbSetDeck(category.endsWith("-forms"));
   const all = allCards();
+  if (category === "saved-set") return savedSetCards(readSavedSets().find(row => row.id === state.savedSetId));
   if (category === "question-forms") return groupedQuestionCards();
   if (category === "similar-drills") return similarDrillCards();
   if (category === "adverb-drills") return adverbDrillCards();
@@ -283,12 +363,12 @@ function getDeck(category) {
   if (category === "important-phrases") return all.filter(card => card.type === "phrases" && card.important === true);
   if (category === "numerals") return all.filter(card => card.type === "words" && card.partOfSpeech === "numeral");
   if (category === "words") return all.filter(card => card.type === "words" && card.partOfSpeech !== "numeral");
-  if (category === "all") return all;
+  if (category === "all") return all.filter(card => card.partOfSpeech !== "numeral");
   if (category === "dictionary") {
     const groups = new Map(groupedQuestionCards().filter(c => c.wordId).map(c => [c.wordId, c]));
-    return all.filter(c => c.type === "words" || c.type === "verbs").map(c => groups.has(c.id) ? { ...c, note: [c.note, groups.get(c.id).note].filter(Boolean).join("\n") } : c);
+    return all.filter(c => (c.type === "words" && c.partOfSpeech !== "numeral") || c.type === "verbs").map(c => groups.has(c.id) ? { ...c, note: [c.note, groups.get(c.id).note].filter(Boolean).join("\n") } : c);
   }
-  if (category === "new") return all.filter(card => card.new);
+  if (category === "new") return all.filter(card => card.new && card.partOfSpeech !== "numeral");
   if (category === "favorites") return [...all, ...questionFormCards(), ...quantityDrillCards(), ...similarDrillCards(), ...adverbDrillCards()].filter(card => progress.favorites.includes(card.id));
   if (category === "mistakes") return [...all, ...questionFormCards(), ...quantityDrillCards(), ...similarDrillCards(), ...adverbDrillCards()].filter(card => progress.mistakes.includes(card.id));
   return all.filter(card => card.type === category);
@@ -304,6 +384,7 @@ function renderDashboard() {
     ["daily-review", "Повторить сегодня", "↻", "До 10 заданий"],
     ["new", "Новые", "＋", getDeck("new").length],
     ["dictionary", "Словарь", "Α↔Я", getDeck("dictionary").length],
+    ["saved-sets", "Мои наборы", "✓", readSavedSets().length],
     ["passive-a2", "Глаголы на -μαι · A2", "-μαι", getDeck("passive-a2").length],
     ["irregular", "Неправильные глаголы", "ρήμα", getDeck("irregular").length],
     [AORIST_PATTERN_CATEGORY, "Аорист: -ασα / -εσα / -αξα / -ηξα", "-ξα", getDeck(AORIST_PATTERN_CATEGORY).length],
@@ -327,11 +408,12 @@ function renderWordTopics() {
   const query = normalizedSearch($("collection-search").value);
   $("word-topic-grid").innerHTML = WORD_TOPICS.map(([key, label, symbol]) => {
     const children = state.collections.filter(item => key === "all" ? false : item.parent === key);
-    const shown = children.filter(item => !query || normalizedSearch(`${item.title} ${label}`).includes(query));
+    const shown = children.filter(item => themedWordCards().some(card => card.partOfSpeech !== "numeral" && card.collectionIds?.includes(item.id)) &&
+      (!query || normalizedSearch(`${item.title} ${label}`).includes(query)));
     if (query && !shown.length) return "";
     const count = getWordTopicDeck(key).length;
     return `<section class="topic-group"><button class="category topic-card" data-word-topic="${key}"><span class="symbol">${symbol}</span><strong>${label}</strong><small>${count} карточек</small></button>${shown.map(item => {
-      const size = themedWordCards().filter(card => card.collectionIds?.includes(item.id)).length;
+      const size = themedWordCards().filter(card => card.partOfSpeech !== "numeral" && card.collectionIds?.includes(item.id)).length;
       return `<button class="collection-choice" type="button" data-collection="${item.id}" aria-pressed="${state.selectedCollections.has(item.id)}">${escapeHTML(item.title)} <small>${size}</small></button>`;
     }).join("")}</section>`;
   }).join("");
@@ -395,7 +477,7 @@ function openCategory(category) {
   stopSpeaking();
   resetCardSelection();
   state.category = category; state.wordTopic = null; state.selectedCollections.clear(); state.wordPartOfSpeech = "all"; state.deck = getDeck(category); state.index = 0; state.revealed = false; state.listMode = category === "dictionary"; state.listQuery = ""; state.expandedConjugations.clear();
-  const title = { "question-forms": "Вопросительные слова", [AORIST_PATTERN_CATEGORY]: "Аорист: -ασα / -εσα / -αξα / -ηξα", new: "Новые", all: "Все слова", dictionary: "Словарь", favorites: "Избранное", mistakes: "Ошибки", words: "Слова", numerals: "Числительные", verbs: "Глаголы", adverbs: "Наречия", phrases: "Фразы", "important-phrases": "Важные выражения", professions: "Профессии", nationalities: "Национальности", months: "Месяцы", weekdays: "Дни недели", conjugations: "Спряжения", "passive-a2": "Глаголы на -μαι · A2", "passive-a2-forms": "Глаголы на -μαι · A2" }[category];
+  const title = { "saved-set": "Мой набор", "question-forms": "Вопросительные слова", [AORIST_PATTERN_CATEGORY]: "Аорист: -ασα / -εσα / -αξα / -ηξα", new: "Новые", all: "Все слова", dictionary: "Словарь", favorites: "Избранное", mistakes: "Ошибки", words: "Слова", numerals: "Числительные", verbs: "Глаголы", adverbs: "Наречия", phrases: "Фразы", "important-phrases": "Важные выражения", professions: "Профессии", nationalities: "Национальности", months: "Месяцы", weekdays: "Дни недели", conjugations: "Спряжения", "passive-a2": "Глаголы на -μαι · A2", "passive-a2-forms": "Глаголы на -μαι · A2" }[category];
   $("study-title").textContent  = category === "similar-drills" ? "Похожие слова" : category === "quantity-drills" ? "Много и мало · πολύ / πολλά" : title || (category === "past-conjugations" ? "Прошедшее время · Аорист" : "Неправильные глаголы"); $("study-kicker").textContent = isConjugationCategory(category) ? "Таблицы форм" : category === "dictionary" ? "Быстрый поиск" : "Карточки";
   $("study-back-button").dataset.go = "dashboard"; $("word-pos-filter").classList.add("hidden"); $("situation-type-filter").classList.add("hidden");
   $("word-list-search").value = ""; showScreen("study"); renderCard();
@@ -477,6 +559,13 @@ function renderSelectionControls() {
   for (const id of ["selection-all", "selection-clear", "selection-quiz"]) $(id).classList.toggle("hidden", !state.selectingCards);
   $("selection-quiz").disabled = !state.selectedCards.size;
   $("selection-summary").textContent = state.selectingCards ? `Выбрано: ${state.selectedCards.size}` : "";
+  const rows = readSavedSets(), target = $("set-target").value;
+  $("set-target").innerHTML = rows.map(row => `<option value="${escapeHTML(row.id)}">${escapeHTML(row.name)}</option>`).join("");
+  if (rows.some(row => row.id === target)) $("set-target").value = target;
+  for (const id of ["set-name-label", "selection-save-set"]) $(id).classList.toggle("hidden", !state.selectingCards);
+  for (const id of ["set-target-label", "selection-add-set"]) $(id).classList.toggle("hidden", !state.selectingCards || !rows.length);
+  $("selection-remove-set").classList.toggle("hidden", !state.selectingCards || state.category !== "saved-set");
+  for (const id of ["selection-save-set", "selection-add-set", "selection-remove-set"]) $(id).disabled = !state.selectedCards.size;
 }
 
 function toggleFavorite(id) {
@@ -495,7 +584,15 @@ function reveal() {
 }
 
 function quizKey(item) { return item.patternRecall ? `${item.card.id}:pattern-recall` : item.pronoun ? `${item.card.id}:${item.pronoun}` : item.card.id; }
-function quizItems(cards) { return isConjugationCategory() ? cards.flatMap(card => Object.entries(card.forms || {}).map(([pronoun, form]) => ({ card, pronoun, form, russian: card.russianForms?.[pronoun] })).filter(item => item.russian)) : cards.flatMap(card => (card.members || [card]).map(card => ({ card }))); }
+function quizItems(cards, category = state.category) {
+  return cards.flatMap(card => {
+    if (isConjugationCategory(category) || category === "saved-set" && card.forms) {
+      return Object.entries(card.forms || {}).map(([pronoun, form]) =>
+        ({ card, pronoun, form, russian: card.russianForms?.[pronoun] })).filter(item => item.russian);
+    }
+    return (card.members || [card]).map(card => ({ card }));
+  });
+}
 const FIRST_PERSON = "εγώ", IMPERSONAL = "αυτός / αυτή / αυτό";
 function firstPersonOrImpersonal(card) {
   return card.forms?.[FIRST_PERSON] ? FIRST_PERSON : Object.keys(card.forms || {}).length === 1 && card.forms[IMPERSONAL] ? IMPERSONAL : null;
@@ -506,6 +603,7 @@ function presentHint(card) {
   return present?.forms?.[firstPersonOrImpersonal(present)] || verb?.greek || "";
 }
 function quizMaterialCards(cards) {
+  if (state.category === "saved-set") return cards;
   if (state.category === "numerals") return cards.filter(card => card.type === "words" && card.partOfSpeech === "numeral");
   if (state.category === "situations") return cards.filter(card => ["words", "professions", "verbs", "adverbs"].includes(card.type));
   return cards.filter(card => !(card.type === "words" && card.partOfSpeech === "numeral"));
@@ -532,7 +630,7 @@ function openQuizSetup(selectedOnly = false) {
   patterns.classList.toggle("hidden", !patternMode);
   patterns.querySelectorAll("input").forEach(input => { input.checked = true; });
   if (patternMode) $("quiz-limit").value = "10";
-  stopSpeaking(); state.quizSelectedOnly = selectedOnly; state.quizKind = isAoristRecall() ? "self" : "choice"; $("quiz-kind").value = state.quizKind;
+  stopSpeaking(); state.quizSelectedOnly = selectedOnly; state.quizKind = isAoristRecall() || state.category === "saved-set" ? "self" : "choice"; $("quiz-kind").value = state.quizKind;
   if (isCloze(state.category)) $("quiz-kind").value = state.quizKind = "choice";
   $("quiz-mode").value = isAoristRecall() ? "el-ru" : savedQuizDirection(state.quizKind);
   $("quiz-past-forms").value = "first";
@@ -546,7 +644,9 @@ function updateQuizSetup() {
   const past = state.category === "past-conjugations";
   const firstOnly = past && $("quiz-past-forms").value === "first";
   $("quiz-past-forms-setting").classList.toggle("hidden", !past);
-  const material = (isConjugationCategory() || isAoristRecall() ? state.deck : state.deck.filter(card => card.type !== "past-conjugations")).filter(card => !card.exampleOnly && (!firstOnly || card.tense === "aorist"));
+  const material = (isConjugationCategory() || isAoristRecall() || state.category === "saved-set" ? state.deck : state.deck.filter(card => card.type !== "past-conjugations")).filter(card => !card.exampleOnly &&
+    (card.partOfSpeech !== "numeral" || ["numerals", "situations", "saved-set"].includes(state.category)) &&
+    (!firstOnly || card.tense === "aorist"));
   const patternMode = state.category === AORIST_PATTERN_CATEGORY;
   const patternIds = patternMode ? Array.from($("quiz-aorist-patterns").querySelectorAll("input:checked"), input => input.value) : [];
   state.quizCandidatePool = patternMode ? aoristPatternDeck(material, patternIds).map(card => ({ card, patternRecall: true })) : quizItems(self ? material : quizMaterialCards(material));
@@ -629,7 +729,9 @@ function restoreQuiz(kind = "choice") {
   if (!savedSession?.keys?.length) return;
   if (kind === "choice" && savedSession.kind === "write") state.quizKind = "write";
   const source = isConjugationCategory(savedSession.category) ? allCards().filter(card => card.type === "conjugations" || card.type === "past-conjugations").flatMap(card => Object.entries(card.forms || {}).map(([pronoun, form]) => ({ card, pronoun, form, russian: card.russianForms?.[pronoun] })).filter(item => item.russian)) : [...allCards(), ...questionFormCards(), ...quantityDrillCards(), ...similarDrillCards(), ...adverbDrillCards()].map(card => ({ card, patternRecall: savedSession.category === AORIST_PATTERN_CATEGORY }));
-  const byKey = new Map((savedSession.category === "daily-review" ? dailyItems() : source).map(item => [quizKey(item), item]));
+  const restoredItems = savedSession.category === "saved-set" ?
+    quizItems([...allCards(), ...questionFormCards(), ...quantityDrillCards(), ...similarDrillCards(), ...adverbDrillCards()], "saved-set") : source;
+  const byKey = new Map((savedSession.category === "daily-review" ? dailyItems() : restoredItems).map(item => [quizKey(item), item]));
   const deck = savedSession.keys.map(key => byKey.get(key));
   if (deck.some(item => !item)) { localStorage.removeItem(storage); alert("Словарь обновился, часть вопросов исчезла. Выберите тему заново."); renderDashboard(); return; }
   savedSession.mode = !isAoristRecall(savedSession.category) && ["el-ru", "ru-el", "mixed"].includes(savedSession.mode) ? savedSession.mode : "el-ru";
@@ -995,7 +1097,7 @@ document.addEventListener("click", event => {
     renderCard();
   }
   if (event.target.closest("#written-hint")) submitWritten("");
-  const category = event.target.closest("[data-category]")?.dataset.category; if (category) category.startsWith("game-") ? openGameSetup(category.slice(5)) : category === "grammar" ? showScreen("grammar") : category === "words" ? renderWordTopics() : openCategory(category);
+  const category = event.target.closest("[data-category]")?.dataset.category; if (category) category === "saved-sets" ? renderSavedSets() : category.startsWith("game-") ? openGameSetup(category.slice(5)) : category === "grammar" ? showScreen("grammar") : category === "words" ? renderWordTopics() : openCategory(category);
   const wordTopic = event.target.closest("[data-word-topic]")?.dataset.wordTopic; if (wordTopic) openWordTopic(wordTopic);
   const collection = event.target.closest("[data-collection]")?.dataset.collection;
   if (collection) { state.selectedCollections.has(collection) ? state.selectedCollections.delete(collection) : state.selectedCollections.add(collection); renderWordTopics(); }
@@ -1008,7 +1110,7 @@ document.addEventListener("click", event => {
     resetCardSelection();
     state.wordPartOfSpeech = wordPos; state.deck = getSelectedWordDeck(wordPos); state.index = 0; state.revealed = false; state.listQuery = ""; $("word-list-search").value = ""; renderPartOfSpeechFilter(); renderCard();
   }
-  const go = event.target.closest("[data-go]")?.dataset.go; if (go === "adverbs-home") openCategory("adverbs"); else if (go) showScreen(go);
+  const go = event.target.closest("[data-go]")?.dataset.go; if (go === "saved-sets") renderSavedSets(); else if (go === "adverbs-home") openCategory("adverbs"); else if (go) showScreen(go);
   if (event.target.closest(".quiz-option")) answerQuiz(event.target.closest(".quiz-option"));
   const selfAnswer = event.target.closest("[data-self-answer]");
   if (selfAnswer && state.quizKind === "self") {
@@ -1059,6 +1161,26 @@ $("selection-toggle").addEventListener("click", () => { state.selectingCards = !
 $("selection-all").addEventListener("click", () => { visibleWordList().visible.forEach(card => state.selectedCards.add(card.id)); renderWordList(); });
 $("selection-clear").addEventListener("click", () => { state.selectedCards.clear(); renderWordList(); });
 $("selection-quiz").addEventListener("click", () => openQuizSetup(true));
+$("selection-save-set").addEventListener("click", () => saveSelectionSet());
+$("selection-add-set").addEventListener("click", () => saveSelectionSet($("set-target").value));
+$("selection-remove-set").addEventListener("click", removeSavedSetSelection);
+$("saved-sets-list").addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  if (button.dataset.setOpen) { openSavedSet(button.dataset.setOpen); return; }
+  const id = button.dataset.setRename || button.dataset.setDelete;
+  const rows = readSavedSets(), row = rows.find(item => item.id === id);
+  if (!row) return;
+  if (button.dataset.setDelete) {
+    if (!confirm("Удалить набор «" + row.name + "»?")) return;
+    if (writeSavedSets(rows.filter(item => item.id !== id))) renderSavedSets();
+  } else {
+    const name = button.closest("article").querySelector("input").value.trim().slice(0, 80);
+    if (!name) return;
+    row.name = name;
+    if (writeSavedSets(rows)) renderSavedSets();
+  }
+});
 $("word-list").addEventListener("change", event => { const input = event.target.closest("[data-select-card]"); if (!input) return; input.checked ? state.selectedCards.add(input.dataset.selectCard) : state.selectedCards.delete(input.dataset.selectCard); renderSelectionControls(); });
 $("quiz-start").addEventListener("click", beginQuiz);
 $("adverb-practice-start").addEventListener("click", () => {
