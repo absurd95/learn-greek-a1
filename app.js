@@ -8,7 +8,8 @@ const SOURCES = [
   ["months", "Месяцы", "12", "./data/months.json"],
   ["weekdays", "Дни недели", "7", "./data/weekdays.json"],
   ["conjugations", "Спряжения", "εγώ", "./data/conjugations.json"],
-  ["past-conjugations", "Прошедшее время · Аорист", "χτες", "./data/past-conjugations.json"]
+  ["past-conjugations", "Прошедшее время · Аорист", "χτες", "./data/past-conjugations.json"],
+  ["future-conjugations", "Будущее время", "θα", "./data/future-conjugations.json"]
 ];
 const WORD_TOPICS = [
   ["all", "Все темы", "ΑΩ"], ["food", "Еда и напитки", "🍊"], ["home", "Дом и мебель", "⌂"],
@@ -53,7 +54,7 @@ function savedSetCards(row) {
     while (state.aliases[id] && !seen.has(id)) { seen.add(id); id = state.aliases[id]; }
     return id;
   }));
-  return [...allCards(), ...questionFormCards(), ...quantityDrillCards(), ...similarDrillCards(), ...adverbDrillCards()]
+  return [...allCards(), ...questionFormCards(), ...quantityDrillCards(), ...similarDrillCards(), ...adverbDrillCards(), ...futureDrillCards()]
     .filter(card => ids.has(card.id));
 }
 function selectedSetIds() {
@@ -171,7 +172,10 @@ function groupedQuestionCards() {
 }
 function similarDrillCards() { return (state.data["similar-drills"] || []).map(card => ({ ...card, type: "similar-drills", typeLabel: "Похожие слова" })); }
 function adverbDrillCards() { return (state.data["adverb-drills"] || []).map(card => ({ ...card, type:"adverb-drills", typeLabel:"Наречия в контексте" })); }
-function isCloze(type) { return type === "quantity-drills" || type === "similar-drills" || type === "adverb-drills"; }
+function futureDrillCards() { return (state.data["future-drills"] || []).map(card => ({ ...card, type: "future-drills", typeLabel: "Выбор вида будущего" })); }
+const FUTURE_MODES = [["future-drills", "Выбор вида"], ["future-continuous", "Продолженное"], ["future-simple", "Простое"]];
+function futureAspect(category) { return category === "future-continuous" ? "continuous" : category === "future-simple" ? "simple" : null; }
+function isCloze(type) { return ["quantity-drills", "similar-drills", "adverb-drills", "future-drills"].includes(type); }
 const ADVERB_TOPICS = [
   ["all","Все"], ["time","Когда"], ["frequency","Как часто"], ["place","Где"], ["manner","Как"], ["degree","Насколько"]
 ];
@@ -329,7 +333,7 @@ function renderAoristGrammar() {
     return `<div><b>${escapeHTML(set.title)}</b><ul>${set.verbIds.map(id => deck.find(card => card.verbId === id)).filter(Boolean).map(card => `<li>${escapeHTML(card.greek)} → <strong>${escapeHTML(card.forms[FIRST_PERSON])}</strong> — ${escapeHTML(card.russian)}</li>`).join("")}</ul></div>`;
   }).join("");
 }
-function isConjugationCategory(category = state.category) { return category === "conjugations" || category === "past-conjugations" || category === "passive-a2-forms" || category === "irregular-present" || category === "irregular-past"; }
+function isConjugationCategory(category = state.category) { return Boolean(futureAspect(category)) || category === "conjugations" || category === "past-conjugations" || category === "passive-a2-forms" || category === "irregular-present" || category === "irregular-past"; }
 function verbSetDeck(forms = false) {
   const set = state.verbSets.find(item => item.id === "passive-a2");
   const verbs = (state.data.verbs || []).filter(card => set?.verbIds.includes(card.id));
@@ -346,6 +350,8 @@ function irregularNote(card) {
 function getDeck(category) {
   if (category === "passive-a2" || category === "passive-a2-forms") return verbSetDeck(category.endsWith("-forms"));
   const all = allCards();
+  if (category === "future-drills") return futureDrillCards();
+  if (futureAspect(category)) return all.filter(card => card.type === "future-conjugations" && card.aspect === futureAspect(category));
   if (category === "saved-set") return savedSetCards(readSavedSets().find(row => row.id === state.savedSetId));
   if (category === "question-forms") return groupedQuestionCards();
   if (category === "similar-drills") return similarDrillCards();
@@ -369,8 +375,8 @@ function getDeck(category) {
     return all.filter(c => (c.type === "words" && c.partOfSpeech !== "numeral") || c.type === "verbs").map(c => groups.has(c.id) ? { ...c, note: [c.note, groups.get(c.id).note].filter(Boolean).join("\n") } : c);
   }
   if (category === "new") return all.filter(card => card.new && card.partOfSpeech !== "numeral");
-  if (category === "favorites") return [...all, ...questionFormCards(), ...quantityDrillCards(), ...similarDrillCards(), ...adverbDrillCards()].filter(card => progress.favorites.includes(card.id));
-  if (category === "mistakes") return [...all, ...questionFormCards(), ...quantityDrillCards(), ...similarDrillCards(), ...adverbDrillCards()].filter(card => progress.mistakes.includes(card.id));
+  if (category === "favorites") return [...all, ...questionFormCards(), ...quantityDrillCards(), ...similarDrillCards(), ...adverbDrillCards(), ...futureDrillCards()].filter(card => progress.favorites.includes(card.id));
+  if (category === "mistakes") return [...all, ...questionFormCards(), ...quantityDrillCards(), ...similarDrillCards(), ...adverbDrillCards(), ...futureDrillCards()].filter(card => progress.mistakes.includes(card.id));
   return all.filter(card => card.type === category);
 }
 
@@ -392,11 +398,12 @@ function renderDashboard() {
     ["question-forms", "Вопросительные слова", "ποιος;", getDeck("question-forms").length],
     ["quantity-drills", "Много и мало · πολύ / πολλά", "πολύ", getDeck("quantity-drills").length],
     ["similar-drills", "Похожие слова", "ουρά", getDeck("similar-drills").length],
-    ...SOURCES.map(([key, label, symbol]) => [key, label, symbol, key === "words" ? themedWordCards().filter(card => card.partOfSpeech !== "numeral").length : getDeck(key).length]),
+    ...SOURCES.filter(([key]) => key !== "future-conjugations").map(([key, label, symbol]) => [key, label, symbol, key === "words" ? themedWordCards().filter(card => card.partOfSpeech !== "numeral").length : getDeck(key).length]),
+    ["future-drills", "Будущее время", "θα", "Выбор вида и спряжения"],
     ["numerals", "Числительные", "123", getDeck("numerals").length],
     ["game-articles", "Артикли и род", "ο η το", "2 режима"],
     ["game-stress", "Ударение", "ά", "игра"],
-    ["grammar", "Грамматика", "§", "18 тем"]
+    ["grammar", "Грамматика", "§", "19 тем"]
   ];
   $("category-grid").innerHTML = sections.map(([key, label, symbol, count]) => `<button class="category" data-category="${key}"><span class="symbol">${symbol}</span><strong>${label}</strong><small>${typeof count === "number" ? `${count} карточек` : count}</small></button>`).join("");
   $("resume-quiz").classList.toggle("hidden", !localStorage.getItem("greek-a1-active-quiz"));
@@ -487,11 +494,18 @@ function renderCard() {
   renderAdverbTopics();
   const passiveSet = state.category === "passive-a2" || state.category === "passive-a2-forms";
   const irregularSet = ["irregular", "irregular-present", "irregular-past", "irregular-aorist"].includes(state.category);
+  const futureMode = FUTURE_MODES.find(([id]) => id === state.category);
+  if (futureMode) $("study-title").textContent = `Будущее время · ${futureMode[1]}`;
   $("verb-set-mode").classList.toggle("hidden", !passiveSet && !irregularSet);
   $("verb-set-mode").setAttribute("aria-label", irregularSet ? "Режим неправильных глаголов" : "Режим глаголов на -μαι");
   $("verb-set-description").classList.toggle("hidden", !passiveSet && !irregularSet);
   $("verb-set-mode").innerHTML = (irregularSet ? [["irregular", "Значения"], ["irregular-present", "Настоящее"], ["irregular-past", "Прошедшее"], ["irregular-aorist", "Вспомнить аорист"]] : [["passive-a2", "Значения"], ["passive-a2-forms", "Спряжения"]]).map(([id, label]) => `<button type="button" data-category="${id}" aria-pressed="${state.category === id}">${label}</button>`).join("");
   $("verb-set-description").textContent = (passiveSet || irregularSet) ? state.verbSets.find(item => item.id === (irregularSet ? "irregular" : "passive-a2"))?.description || "" : "";
+  if (futureMode) {
+    $("verb-set-mode").classList.remove("hidden");
+    $("verb-set-mode").setAttribute("aria-label", "Режим будущего времени");
+    $("verb-set-mode").innerHTML = FUTURE_MODES.map(([id, label]) => `<button type="button" data-category="${id}" aria-pressed="${state.category === id}">${label}</button>`).join("");
+  }
   $("verb-set-mode").querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.category === state.category)));
   const card = state.deck[state.index];
   const viewed = state.deck.filter(item => progress.learned.includes(item.id)).length;
@@ -644,7 +658,7 @@ function updateQuizSetup() {
   const past = state.category === "past-conjugations";
   const firstOnly = past && $("quiz-past-forms").value === "first";
   $("quiz-past-forms-setting").classList.toggle("hidden", !past);
-  const material = (isConjugationCategory() || isAoristRecall() || state.category === "saved-set" ? state.deck : state.deck.filter(card => card.type !== "past-conjugations")).filter(card => !card.exampleOnly &&
+  const material = (isConjugationCategory() || isAoristRecall() || state.category === "saved-set" ? state.deck : state.deck.filter(card => !["past-conjugations", "future-conjugations"].includes(card.type))).filter(card => !card.exampleOnly &&
     (card.partOfSpeech !== "numeral" || ["numerals", "situations", "saved-set"].includes(state.category)) &&
     (!firstOnly || card.tense === "aorist"));
   const patternMode = state.category === AORIST_PATTERN_CATEGORY;
@@ -668,7 +682,7 @@ function dailyItems() {
     ...cards.filter(card => card.type === "past-conjugations" && card.tense === "aorist").flatMap(card => {
       const pronoun = firstPersonOrImpersonal(card);
       return pronoun && card.russianForms?.[pronoun] ? [{card, pronoun, form: card.forms[pronoun], russian: card.russianForms[pronoun]}] : [];
-    }), ...[...adverbDrillCards(), ...quantityDrillCards()].map(card => ({card}))];
+    }), ...[...adverbDrillCards(), ...futureDrillCards(), ...quantityDrillCards()].map(card => ({card}))];
 }
 function openDailyReview() {
   openCategory("words");
@@ -728,9 +742,9 @@ function restoreQuiz(kind = "choice") {
   let savedSession; try { savedSession = JSON.parse(localStorage.getItem(storage)); } catch { return; }
   if (!savedSession?.keys?.length) return;
   if (kind === "choice" && savedSession.kind === "write") state.quizKind = "write";
-  const source = isConjugationCategory(savedSession.category) ? allCards().filter(card => card.type === "conjugations" || card.type === "past-conjugations").flatMap(card => Object.entries(card.forms || {}).map(([pronoun, form]) => ({ card, pronoun, form, russian: card.russianForms?.[pronoun] })).filter(item => item.russian)) : [...allCards(), ...questionFormCards(), ...quantityDrillCards(), ...similarDrillCards(), ...adverbDrillCards()].map(card => ({ card, patternRecall: savedSession.category === AORIST_PATTERN_CATEGORY }));
+  const source = isConjugationCategory(savedSession.category) ? allCards().filter(card => ["conjugations", "past-conjugations", "future-conjugations"].includes(card.type)).flatMap(card => Object.entries(card.forms || {}).map(([pronoun, form]) => ({ card, pronoun, form, russian: card.russianForms?.[pronoun] })).filter(item => item.russian)) : [...allCards(), ...questionFormCards(), ...quantityDrillCards(), ...similarDrillCards(), ...adverbDrillCards(), ...futureDrillCards()].map(card => ({ card, patternRecall: savedSession.category === AORIST_PATTERN_CATEGORY }));
   const restoredItems = savedSession.category === "saved-set" ?
-    quizItems([...allCards(), ...questionFormCards(), ...quantityDrillCards(), ...similarDrillCards(), ...adverbDrillCards()], "saved-set") : source;
+    quizItems([...allCards(), ...questionFormCards(), ...quantityDrillCards(), ...similarDrillCards(), ...adverbDrillCards(), ...futureDrillCards()], "saved-set") : source;
   const byKey = new Map((savedSession.category === "daily-review" ? dailyItems() : restoredItems).map(item => [quizKey(item), item]));
   const deck = savedSession.keys.map(key => byKey.get(key));
   if (deck.some(item => !item)) { localStorage.removeItem(storage); alert("Словарь обновился, часть вопросов исчезла. Выберите тему заново."); renderDashboard(); return; }
@@ -885,7 +899,7 @@ function relatedClozeItems() {
   const contextKey = card => `${card.type}:${card.russian.toLocaleLowerCase("el")}`;
   const answers = new Set(state.quizDeck.filter(item => mistakes.has(quizKey(item))).map(item => contextKey(item.card)));
   const seen = new Set(state.session.seen);
-  return [...quantityDrillCards(), ...similarDrillCards(), ...adverbDrillCards()].filter(card => types.has(card.type) && answers.has(contextKey(card)) && !seen.has(card.id)).map(card => ({card}));
+  return [...quantityDrillCards(), ...similarDrillCards(), ...adverbDrillCards(), ...futureDrillCards()].filter(card => types.has(card.type) && answers.has(contextKey(card)) && !seen.has(card.id)).map(card => ({card}));
 }
 function finishQuiz() {
   const answers = state.session.answers, correct = answers.filter(answer => answer.correct).length;
@@ -893,7 +907,7 @@ function finishQuiz() {
   const wrong = new Set(answers.filter(a => !a.correct).map(a => a.key));
   const breakdown = {};
   for (const item of state.quizDeck.filter(item => wrong.has(quizKey(item)))) {
-    const label = item.card.type === "past-conjugations" ? "прошедшее" : item.card.type === "question-forms" ? "вопросительные формы" : item.card.type === "adverb-drills" ? "наречия в контексте" : item.card.type === "quantity-drills" ? "согласование" : item.card.type === "similar-drills" ? "похожие слова" : item.pronoun ? "спряжение" : "лексика";
+    const label = item.card.type === "future-drills" ? "выбор вида будущего" : item.card.type === "future-conjugations" ? item.card.group.toLocaleLowerCase("ru") : item.card.type === "past-conjugations" ? "прошедшее" : item.card.type === "question-forms" ? "вопросительные формы" : item.card.type === "adverb-drills" ? "наречия в контексте" : item.card.type === "quantity-drills" ? "согласование" : item.card.type === "similar-drills" ? "похожие слова" : item.pronoun ? "спряжение" : "лексика";
     breakdown[label] = (breakdown[label] || 0) + 1;
   }
   $("quiz-result-breakdown").textContent = Object.entries(breakdown).length ? "Повторить: " + Object.entries(breakdown).map(([label, count]) => `${label} — ${count}`).join(" · ") : "";
@@ -1212,7 +1226,7 @@ $("quiz-related").addEventListener("click", () => {
   document.querySelector("#quiz .back-button").dataset.go = "dashboard";
 });
 $("quiz-more").addEventListener("click", () => { const prior = state.session.seen; const seen = new Set(prior); $("quiz-limit").value = "10"; startQuiz(state.quizScope.filter(item => !seen.has(quizKey(item))), state.quizScope, prior, state.session.mode); });
-$("quiz-topics").addEventListener("click", () => state.category === "adverb-drills" ? openCategory("adverbs") : state.category === "words" ? renderWordTopics() : showScreen("dashboard"));
+$("quiz-topics").addEventListener("click", () => FUTURE_MODES.some(([id]) => id === state.category) ? openCategory(state.category) : state.category === "adverb-drills" ? openCategory("adverbs") : state.category === "words" ? renderWordTopics() : showScreen("dashboard"));
 $("resume-quiz").addEventListener("click", () => restoreQuiz("choice"));
 $("resume-self-quiz").addEventListener("click", () => restoreQuiz("self"));
 $("open-selected-collections").addEventListener("click", () => openSelectedCollections());
@@ -1301,4 +1315,4 @@ async function loadCardData(path) {
     throw new Error(`Не удалось загрузить ${path.split("/").pop()}.`);
   }
 }
-Promise.all([...SOURCES.map(async ([key,,, path]) => [key, await loadCardData(path)]), ...[["adverb-drills", "./data/adverb-drills.json"], ["similar-drills", "./data/similar-drills.json"], ["quantity-drills", "./data/quantity-drills.json"], ["question-forms", "./data/question-forms.json"], ["collections", "./data/collections.json"], ["aliases", "./data/id-aliases.json"], ["situations", "./data/situations.json"], ["verbSets", "./data/verb-sets.json"]].map(async ([key, path]) => [key, await loadCardData(path)])]).then(entries => { const data = Object.fromEntries(entries); state.collections = data.collections; state.aliases = data.aliases; state.situations = data.situations; state.verbSets = data.verbSets; delete data.verbSets; delete data.collections; delete data.aliases; delete data.situations; state.data = data; migrateProgress(); renderDashboard(); }).catch(error => { $("category-grid").innerHTML = `<div class="empty">${escapeHTML(error.message)} Подключитесь к интернету и обновите страницу.</div>`; });
+Promise.all([...SOURCES.map(async ([key,,, path]) => [key, await loadCardData(path)]), ...[["future-drills", "./data/future-drills.json"], ["adverb-drills", "./data/adverb-drills.json"], ["similar-drills", "./data/similar-drills.json"], ["quantity-drills", "./data/quantity-drills.json"], ["question-forms", "./data/question-forms.json"], ["collections", "./data/collections.json"], ["aliases", "./data/id-aliases.json"], ["situations", "./data/situations.json"], ["verbSets", "./data/verb-sets.json"]].map(async ([key, path]) => [key, await loadCardData(path)])]).then(entries => { const data = Object.fromEntries(entries); state.collections = data.collections; state.aliases = data.aliases; state.situations = data.situations; state.verbSets = data.verbSets; delete data.verbSets; delete data.collections; delete data.aliases; delete data.situations; state.data = data; migrateProgress(); renderDashboard(); }).catch(error => { $("category-grid").innerHTML = `<div class="empty">${escapeHTML(error.message)} Подключитесь к интернету и обновите страницу.</div>`; });

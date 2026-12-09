@@ -64,7 +64,7 @@ def main() -> None:
     assert len(collection_ids) == len(set(collection_ids)), "duplicate collection IDs"
     assert all(item["parent"] in ALLOWED_TOPICS for item in collections), "bad collection parent"
     cards = [card for rows in sources.values() for card in rows]
-    for item in sources.get("quantity-drills.json", []) + sources.get("similar-drills.json", []) + sources.get("adverb-drills.json", []):
+    for item in sources.get("quantity-drills.json", []) + sources.get("similar-drills.json", []) + sources.get("adverb-drills.json", []) + sources["future-drills.json"]:
         assert item["greek"].count("___") == 1, f"quantity drill needs one blank: {item['id']}"
         choices = item.get("choices", [])
         assert len(choices) >= 2 and len(choices) == len(set(choices)) and choices.count(item["russian"]) == 1, f"invalid quantity drill choices: {item['id']}"
@@ -75,7 +75,7 @@ def main() -> None:
     assert not duplicate_ids, f"duplicate IDs: {duplicate_ids}"
 
     for name, rows in sources.items():
-        keys = [normalized(card["greek"]) for card in rows]
+        keys = [(normalized(card["greek"]), card.get("aspect")) for card in rows]
         duplicates = [key for key, count in Counter(keys).items() if count > 1]
         assert not duplicates, f"normalized duplicates in {name}: {duplicates}"
         for card in rows:
@@ -181,6 +181,14 @@ def main() -> None:
                 assert all(not re.search(r"[А-Яа-яЁё]", e["greek"]) for e in examples), f"Russian leaked in form example: {card['id']} {pronoun}"
                 assert any(example_has_form(e["greek"], card["forms"][pronoun]) for e in examples), f"form missing from example: {card['id']} {pronoun}"
     past_keys = [(card.get("verbId"), card.get("tense")) for card in sources["past-conjugations.json"]]
+    future_aspects = {}
+    for card in sources["future-conjugations.json"]:
+        name, aspect = normalized(card["greek"]), card["aspect"]
+        assert name in conjugations and card.get("verbId") in verbs_by_id and normalized(verbs_by_id[card["verbId"]]["greek"]) == name and aspect in {"continuous", "simple"}, f"unknown future verb or aspect: {card['id']}"
+        future_aspects.setdefault(name, set()).add(aspect)
+        assert set(card["forms"]) == set(card["russianForms"]) == set(conjugations[name]["forms"]), f"incomplete future forms: {card['id']}"
+        assert all(variant.strip().startswith("θα ") for form in card["forms"].values() for variant in form.split("/")), f"missing θα: {card['id']}"
+    assert all(aspects == {"continuous", "simple"} for aspects in future_aspects.values()), "unpaired future aspects"
     assert len(past_keys) == len(set(past_keys)), "duplicate past verb and tense"
     for card in sources["past-conjugations.json"]:
         assert card.get("verbId") in verbs_by_id, f"unknown past verb: {card['id']}"

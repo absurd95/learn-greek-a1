@@ -215,3 +215,25 @@ assert.match(element("quiz-note").textContent, /Πότε/);
 assert.ok(run('relatedClozeItems().some(item => item.card.id === "adverb-drill-2")'));
 assert.ok(run('dueDailyItems(dailyItems(), "ru-el").some(item => item.card.id === "adverb-drill-1")'));
 console.log("OK: adverb topic filters, five-question practice, new contexts and daily review");
+
+for (const name of ["future-conjugations", "future-drills"]) fixture[name] = JSON.parse(fs.readFileSync(path.join(root, "data", name + ".json"), "utf8"));
+element("quiz-pool").value = "all";
+for (const aspect of ["continuous", "simple"]) {
+  run(`openCategory("future-${aspect}"); openQuizSetup()`);
+  assert.equal(run("state.deck.length"), 13);
+  assert.equal(run("state.quizScope.length"), 73);
+  assert.ok(run(`state.quizScope.every(item => item.card.aspect === "${aspect}" && item.form.startsWith("θα "))`));
+  assert.equal(run('state.quizScope.filter(item => item.card.greek === "Βρέχει").length'), 1);
+  assert.equal(run('eligibleQuizItems(state.quizScope).length'), 73);
+}
+run('openCategory("future-simple"); state.selectedCards = new Set(["future-simple-5"]); openQuizSetup(true); $("quiz-kind").value = "self"; $("quiz-mode").value = "ru-el"; $("quiz-limit").value = "all"; updateQuizSetup(); beginQuiz()');
+assert.equal(run("state.quizDeck.length"), 6);
+assert.ok(!element("quiz-question").textContent.includes("θα"));
+run('answerSelfQuiz(false); restoreQuiz("self")');
+assert.match(element("quiz-feedback").textContent, /θα αργήσ/);
+run('openCategory("future-drills"); openQuizSetup(); beginQuiz()');
+assert.match(element("quiz-question").textContent, /___/);
+run('answerQuiz({dataset:{correct:"false"},classList:{add(){}}}); restoreQuiz("choice")');
+assert.ok(element("quiz-note").textContent);
+assert.ok(!run('state.quizSpokenText.includes("___")'));
+console.log("OK: future aspects, six-person selection, weather, reverse self-assessment and cloze restore");
