@@ -220,11 +220,13 @@ for (const name of ["future-conjugations", "future-drills"]) fixture[name] = JSO
 element("quiz-pool").value = "all";
 for (const aspect of ["continuous", "simple"]) {
   run(`openCategory("future-${aspect}"); openQuizSetup()`);
-  assert.equal(run("state.deck.length"), 13);
-  assert.equal(run("state.quizScope.length"), 73);
+  const tables = fixture["future-conjugations"].filter(card => card.aspect === aspect);
+  const forms = tables.reduce((count, card) => count + Object.keys(card.forms).length, 0);
+  assert.equal(run("state.deck.length"), tables.length);
+  assert.equal(run("state.quizScope.length"), forms);
   assert.ok(run(`state.quizScope.every(item => item.card.aspect === "${aspect}" && item.form.startsWith("θα "))`));
   assert.equal(run('state.quizScope.filter(item => item.card.greek === "Βρέχει").length'), 1);
-  assert.equal(run('eligibleQuizItems(state.quizScope).length'), 73);
+  assert.equal(run('eligibleQuizItems(state.quizScope).length'), forms);
 }
 run('openCategory("future-simple"); state.selectedCards = new Set(["future-simple-5"]); openQuizSetup(true); $("quiz-kind").value = "self"; $("quiz-mode").value = "ru-el"; $("quiz-limit").value = "all"; updateQuizSetup(); beginQuiz()');
 assert.equal(run("state.quizDeck.length"), 6);

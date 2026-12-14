@@ -1,5 +1,67 @@
 [
   {
+    "id": "profession-20261214-1",
+    "new": true,
+    "greek": "ο ξεναγός / η ξεναγός",
+    "russian": "гид / экскурсовод",
+    "topic": "work",
+    "collectionIds": [
+      "work-professions"
+    ],
+    "partOfSpeech": "noun",
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "masculine",
+        "singular": "ξεναγός",
+        "plural": "ξεναγοί"
+      },
+      {
+        "key": "feminine",
+        "gender": "feminine",
+        "singular": "ξεναγός",
+        "plural": "ξεναγοί"
+      }
+    ],
+    "examples": [
+      {
+        "greek": "Η ξεναγός μάς περιμένει έξω.",
+        "russian": "Гид ждёт нас снаружи."
+      }
+    ]
+  },
+  {
+    "id": "profession-20261214-2",
+    "new": true,
+    "greek": "ο έμπορος / η έμπορος",
+    "russian": "торговец / торговка",
+    "topic": "work",
+    "collectionIds": [
+      "work-professions"
+    ],
+    "partOfSpeech": "noun",
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "masculine",
+        "singular": "έμπορος",
+        "plural": "έμποροι"
+      },
+      {
+        "key": "feminine",
+        "gender": "feminine",
+        "singular": "έμπορος",
+        "plural": "έμποροι"
+      }
+    ],
+    "examples": [
+      {
+        "greek": "Ο έμπορος πουλάει φρούτα.",
+        "russian": "Торговец продаёт фрукты."
+      }
+    ]
+  },
+  {
     "id": "profession-20261127l01",
     "greek": "ο δημοσιογράφος / η δημοσιογράφος",
     "russian": "журналист / журналистка",
