@@ -1,5 +1,380 @@
 [
   {
+    "id": "word-20261215-1",
+    "greek": "η κολοκύθα",
+    "russian": "тыква",
+    "topic": "food",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "food-vegetables"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "κολοκύθα",
+        "plural": "κολοκύθες"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Στο μενού υπάρχει κολοκύθα.",
+        "russian": "В меню есть тыква."
+      }
+    ]
+  },
+  {
+    "id": "word-20261215-2",
+    "greek": "το κολοκυθάκι",
+    "russian": "кабачок",
+    "topic": "food",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "food-vegetables"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "singular": "κολοκυθάκι",
+        "plural": "κολοκυθάκια"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Στο μενού υπάρχει κολοκυθάκι.",
+        "russian": "В меню есть кабачок."
+      }
+    ]
+  },
+  {
+    "id": "word-20261215-3",
+    "greek": "το σουρωτήρι",
+    "russian": "дуршлаг",
+    "topic": "food",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "food-meals"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "singular": "σουρωτήρι",
+        "plural": "σουρωτήρια"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Στο μενού υπάρχει σουρωτήρι.",
+        "russian": "В меню есть дуршлаг."
+      }
+    ]
+  },
+  {
+    "id": "word-20261215-4",
+    "greek": "η συνταγή",
+    "russian": "рецепт",
+    "topic": "food",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "food-meals"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "συνταγή",
+        "plural": "συνταγές"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Στο μενού υπάρχει συνταγή.",
+        "russian": "В меню есть рецепт."
+      }
+    ]
+  },
+  {
+    "id": "word-20261215-5",
+    "greek": "ο κατάλογος",
+    "russian": "меню / список",
+    "topic": "food",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "food-meals"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "masculine",
+        "singular": "κατάλογος",
+        "plural": "κατάλογοι"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Στο μενού υπάρχει κατάλογος.",
+        "russian": "В меню есть меню / список."
+      }
+    ]
+  },
+  {
+    "id": "word-20261215-6",
+    "greek": "το επιδόρπιο",
+    "russian": "десерт",
+    "topic": "food",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "food-meals"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "singular": "επιδόρπιο",
+        "plural": "επιδόρπια"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Στο μενού υπάρχει επιδόρπιο.",
+        "russian": "В меню есть десерт."
+      }
+    ]
+  },
+  {
+    "id": "word-20261215-7",
+    "greek": "η σχάρα",
+    "russian": "решётка / гриль",
+    "topic": "food",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "food-meals"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "σχάρα",
+        "plural": "σχάρες"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Στο μενού υπάρχει σχάρα.",
+        "russian": "В меню есть решётка / гриль."
+      }
+    ]
+  },
+  {
+    "id": "word-20261215-8",
+    "greek": "η σούβλα",
+    "russian": "вертел",
+    "topic": "food",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "food-meals"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "σούβλα",
+        "plural": "σούβλες"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Στο μενού υπάρχει σούβλα.",
+        "russian": "В меню есть вертел."
+      }
+    ]
+  },
+  {
+    "id": "word-20261215-9",
+    "greek": "το τζατζίκι",
+    "russian": "дзадзики",
+    "topic": "food",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "food-meals"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "singular": "τζατζίκι",
+        "plural": "τζατζίκια"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Στο μενού υπάρχει τζατζίκι.",
+        "russian": "В меню есть дзадзики."
+      }
+    ]
+  },
+  {
+    "id": "word-20261215-10",
+    "greek": "η μελιτζανοσαλάτα",
+    "russian": "салат из баклажанов",
+    "topic": "food",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "food-meals"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "μελιτζανοσαλάτα",
+        "plural": "μελιτζανοσαλάτες"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Στο μενού υπάρχει μελιτζανοσαλάτα.",
+        "russian": "В меню есть салат из баклажанов."
+      }
+    ]
+  },
+  {
+    "id": "word-20261215-11",
+    "greek": "το μπιφτέκι",
+    "russian": "котлета на гриле",
+    "topic": "food",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "food-meals"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "singular": "μπιφτέκι",
+        "plural": "μπιφτέκια"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Στο μενού υπάρχει μπιφτέκι.",
+        "russian": "В меню есть котлета на гриле."
+      }
+    ]
+  },
+  {
+    "id": "word-20261215-12",
+    "greek": "ο αρακάς",
+    "russian": "зелёный горошек",
+    "topic": "food",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "food-meals"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "masculine",
+        "singular": "αρακάς",
+        "plural": "αρακάδες"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Στο μενού υπάρχει αρακάς.",
+        "russian": "В меню есть зелёный горошек."
+      }
+    ]
+  },
+  {
+    "id": "word-20261215-13",
+    "greek": "ο μουσακάς",
+    "russian": "мусака",
+    "topic": "food",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "food-meals"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "masculine",
+        "singular": "μουσακάς",
+        "plural": "μουσακάδες"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Στο μενού υπάρχει μουσακάς.",
+        "russian": "В меню есть мусака."
+      }
+    ]
+  },
+  {
+    "id": "word-20261215-14",
+    "greek": "το παστίτσιο",
+    "russian": "запеканка из макарон",
+    "topic": "food",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "food-meals"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "singular": "παστίτσιο",
+        "plural": "παστίτσια"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Στο μενού υπάρχει παστίτσιο.",
+        "russian": "В меню есть запеканка из макарон."
+      }
+    ]
+  },
+  {
+    "id": "word-20261215-15",
+    "greek": "ο χαλβάς",
+    "russian": "халва",
+    "topic": "food",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "food-meals"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "masculine",
+        "singular": "χαλβάς",
+        "plural": "χαλβάδες"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Στο μενού υπάρχει χαλβάς.",
+        "russian": "В меню есть халва."
+      }
+    ]
+  },
+  {
     "id": "word-20261214-1",
     "new": true,
     "greek": "η ξενάγηση / οι ξεναγήσεις",

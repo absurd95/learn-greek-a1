@@ -1,5 +1,55 @@
 [
   {
+    "id": "restaurant",
+    "title": "В ресторане и таверне",
+    "cardIds": [
+      "word-20261214-5",
+      "word-20261214-6",
+      "word-2026082415",
+      "word-2026090705",
+      "word-20261110005",
+      "verb-20261118002",
+      "verb-20261116007",
+      "verb-4a49a34376",
+      "verb-0dba650b6f",
+      "verb-2026080409",
+      "verb-2026090703"
+    ],
+    "collectionIds": [
+      "food-meals",
+      "food-drinks",
+      "food-meat",
+      "food-vegetables"
+    ]
+  },
+  {
+    "id": "cooking",
+    "title": "Готовлю еду",
+    "cardIds": [
+      "word-20261214-7",
+      "word-2026082813",
+      "word-2026082830",
+      "word-2026082839",
+      "word-2026082840",
+      "word-2026082849",
+      "word-2026082850",
+      "word-2026082855",
+      "verb-20261214-2",
+      "verb-2026080403",
+      "verb-2026082803",
+      "verb-2026090203",
+      "verb-2026102703",
+      "verb-2026111015",
+      "verb-2026111522"
+    ],
+    "collectionIds": [
+      "food-staples",
+      "food-vegetables",
+      "food-dairy",
+      "food-meat"
+    ]
+  },
+  {
     "id": "cafe",
     "title": "В кафе",
     "cardIds": [
