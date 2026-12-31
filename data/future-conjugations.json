@@ -1,7 +1,7 @@
 [
   {
     "id": "future-continuous-14",
-    "new": true,
+    "new": false,
     "greek": "Παρακολουθώ",
     "russian": "посещать занятия / смотреть / следить за чем-либо",
     "verbId": "verb-20261214-3",
@@ -70,7 +70,7 @@
   },
   {
     "id": "future-simple-14",
-    "new": true,
+    "new": false,
     "greek": "Παρακολουθώ",
     "russian": "посещать занятия / смотреть / следить за чем-либо",
     "verbId": "verb-20261214-3",

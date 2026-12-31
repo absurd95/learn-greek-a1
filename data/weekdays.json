@@ -3,7 +3,7 @@
     "id": "weekday-monday",
     "greek": "Τη Δευτέρα",
     "russian": "В понедельник",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Τη Δευτέρα έχουμε μάθημα ελληνικών.",
@@ -15,7 +15,7 @@
     "id": "weekday-tuesday",
     "greek": "Την Τρίτη",
     "russian": "Во вторник",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Την Τρίτη έχουμε μάθημα ελληνικών.",
@@ -27,7 +27,7 @@
     "id": "weekday-wednesday",
     "greek": "Την Τετάρτη",
     "russian": "В среду",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Την Τετάρτη έχουμε μάθημα ελληνικών.",
@@ -39,7 +39,7 @@
     "id": "weekday-thursday",
     "greek": "Την Πέμπτη",
     "russian": "В четверг",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Την Πέμπτη έχουμε μάθημα ελληνικών.",
@@ -51,7 +51,7 @@
     "id": "weekday-friday",
     "greek": "Την Παρασκευή",
     "russian": "В пятницу",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Την Παρασκευή έχουμε μάθημα ελληνικών.",
@@ -63,7 +63,7 @@
     "id": "weekday-saturday",
     "greek": "Το Σάββατο",
     "russian": "В субботу",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Το Σάββατο έχουμε μάθημα ελληνικών.",
@@ -75,7 +75,7 @@
     "id": "weekday-sunday",
     "greek": "Την Κυριακή",
     "russian": "В воскресенье",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Την Κυριακή έχουμε μάθημα ελληνικών.",
@@ -87,7 +87,7 @@
     "id": "weekday-weekend",
     "greek": "Το Σαββατοκύριακο",
     "russian": "На выходных",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Το Σαββατοκύριακο έχουμε μάθημα ελληνικών.",

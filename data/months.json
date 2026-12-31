@@ -3,7 +3,7 @@
     "id": "month-january",
     "greek": "Τον Ιανουάριο",
     "russian": "В январе",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Τον Ιανουάριο έχουμε μάθημα ελληνικών.",
@@ -15,7 +15,7 @@
     "id": "month-february",
     "greek": "Τον Φεβρουάριο",
     "russian": "В феврале",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Τον Φεβρουάριο έχουμε μάθημα ελληνικών.",
@@ -27,7 +27,7 @@
     "id": "month-march",
     "greek": "Τον Μάρτιο",
     "russian": "В марте",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Τον Μάρτιο έχουμε μάθημα ελληνικών.",
@@ -39,7 +39,7 @@
     "id": "month-april",
     "greek": "Τον Απρίλιο",
     "russian": "В апреле",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Τον Απρίλιο έχουμε μάθημα ελληνικών.",
@@ -51,7 +51,7 @@
     "id": "month-may",
     "greek": "Τον Μάιο",
     "russian": "В мае",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Τον Μάιο έχουμε μάθημα ελληνικών.",
@@ -63,7 +63,7 @@
     "id": "month-june",
     "greek": "Τον Ιούνιο",
     "russian": "В июне",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Τον Ιούνιο έχουμε μάθημα ελληνικών.",
@@ -75,7 +75,7 @@
     "id": "month-july",
     "greek": "Τον Ιούλιο",
     "russian": "В июле",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Τον Ιούλιο έχουμε μάθημα ελληνικών.",
@@ -87,7 +87,7 @@
     "id": "month-august",
     "greek": "Τον Αύγουστο",
     "russian": "В августе",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Τον Αύγουστο έχουμε μάθημα ελληνικών.",
@@ -99,7 +99,7 @@
     "id": "month-september",
     "greek": "Τον Σεπτέμβριο",
     "russian": "В сентябре",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Τον Σεπτέμβριο έχουμε μάθημα ελληνικών.",
@@ -111,7 +111,7 @@
     "id": "month-october",
     "greek": "Τον Οκτώβριο",
     "russian": "В октябре",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Τον Οκτώβριο έχουμε μάθημα ελληνικών.",
@@ -123,7 +123,7 @@
     "id": "month-november",
     "greek": "Τον Νοέμβριο",
     "russian": "В ноябре",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Τον Νοέμβριο έχουμε μάθημα ελληνικών.",
@@ -135,7 +135,7 @@
     "id": "month-december",
     "greek": "Τον Δεκέμβριο",
     "russian": "В декабре",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Τον Δεκέμβριο έχουμε μάθημα ελληνικών.",
