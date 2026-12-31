@@ -522,5 +522,22 @@
     "collectionIds": [
       "time-calendar"
     ]
+  },
+  {
+    "id": "entertainment",
+    "title": "Кино, театр и музыка",
+    "collectionIds": [
+      "other-cinema",
+      "other-music",
+      "other-theatre",
+      "other-tickets"
+    ],
+    "cardIds": [
+      "verb-entertainment-20270101-fun",
+      "verb-6f8d168e2a",
+      "verb-bb495227ba",
+      "verb-8d84ba6d0b",
+      "verb-2026103104"
+    ]
   }
 ]

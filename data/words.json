@@ -1,5 +1,729 @@
 [
   {
+    "id": "word-entertainment-20270101-reduced",
+    "greek": "το μειωμένο εισιτήριο",
+    "russian": "льготный билет",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-tickets"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "singular": "μειωμένο εισιτήριο",
+        "plural": "μειωμένα εισιτήρια"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Δικαιούμαι μειωμένο εισιτήριο.",
+        "russian": "Мне положен льготный билет."
+      }
+    ]
+  },
+  {
+    "id": "word-entertainment-20270101-regular",
+    "greek": "το κανονικό εισιτήριο",
+    "russian": "билет по полной стоимости",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-tickets"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "singular": "κανονικό εισιτήριο",
+        "plural": "κανονικά εισιτήρια"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Θέλω ένα κανονικό εισιτήριο.",
+        "russian": "Мне нужен билет по полной стоимости."
+      }
+    ]
+  },
+  {
+    "id": "word-entertainment-20270101-evening",
+    "greek": "η βραδινή παράσταση",
+    "russian": "вечерний спектакль",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-theatre"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "βραδινή παράσταση",
+        "plural": "βραδινές παραστάσεις"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Η βραδινή παράσταση αρχίζει στις εννέα.",
+        "russian": "Вечерний спектакль начинается в девять."
+      }
+    ]
+  },
+  {
+    "id": "word-entertainment-20270101-matinee",
+    "greek": "η απογευματινή παράσταση",
+    "russian": "спектакль после полудня",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-theatre"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "απογευματινή παράσταση",
+        "plural": "απογευματινές παραστάσεις"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Θα δούμε την απογευματινή παράσταση.",
+        "russian": "Мы посмотрим спектакль после полудня."
+      }
+    ]
+  },
+  {
+    "id": "word-entertainment-20270101-venue",
+    "greek": "το κέντρο διασκέδασης",
+    "russian": "развлекательное заведение / ночной клуб",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-music"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "singular": "κέντρο διασκέδασης",
+        "plural": "κέντρα διασκέδασης"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Δουλεύει σε κέντρο διασκέδασης.",
+        "russian": "Он / она работает в развлекательном заведении."
+      }
+    ]
+  },
+  {
+    "id": "word-entertainment-20270101-live",
+    "greek": "η ταβέρνα με ζωντανή μουσική",
+    "russian": "таверна с живой музыкой",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-music"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "ταβέρνα με ζωντανή μουσική",
+        "plural": "ταβέρνες με ζωντανή μουσική"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Φάγαμε σε μια ταβέρνα με ζωντανή μουσική.",
+        "russian": "Мы поели в таверне с живой музыкой."
+      }
+    ]
+  },
+  {
+    "id": "word-entertainment-20270101-entechno",
+    "greek": "η έντεχνη μουσική",
+    "russian": "греческая авторская музыка / песня",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-music"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "έντεχνη μουσική"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Ακούει έντεχνη μουσική.",
+        "russian": "Он / она слушает греческую авторскую музыку."
+      }
+    ]
+  },
+  {
+    "id": "word-entertainment-20270101-laiko",
+    "greek": "η λαϊκή μουσική",
+    "russian": "греческая популярная музыка в народном стиле",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-music"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "λαϊκή μουσική"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Της αρέσει η λαϊκή μουσική.",
+        "russian": "Ей нравится греческая музыка в народном стиле."
+      }
+    ],
+    "note": "В греческом контексте λαϊκή музыка связана с городской популярной песней и народной традицией."
+  },
+  {
+    "id": "word-entertainment-20270101-traditional",
+    "greek": "η παραδοσιακή μουσική",
+    "russian": "традиционная народная музыка",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-music"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "παραδοσιακή μουσική"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Ακούμε παραδοσιακή μουσική.",
+        "russian": "Мы слушаем традиционную народную музыку."
+      }
+    ]
+  },
+  {
+    "id": "word-entertainment-20270101-pop",
+    "greek": "η ποπ μουσική",
+    "russian": "поп-музыка",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-music"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "ποπ μουσική"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Προτιμά την ποπ μουσική.",
+        "russian": "Он / она предпочитает поп-музыку."
+      }
+    ]
+  },
+  {
+    "id": "word-entertainment-20270101-rock",
+    "greek": "η ροκ μουσική",
+    "russian": "рок-музыка",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-music"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "ροκ μουσική"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Ακούνε ροκ μουσική.",
+        "russian": "Они слушают рок-музыку."
+      }
+    ]
+  },
+  {
+    "id": "word-entertainment-20270101-jazz",
+    "greek": "η τζαζ μουσική",
+    "russian": "джаз",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-music"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "τζαζ μουσική"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Μου αρέσει η τζαζ μουσική.",
+        "russian": "Мне нравится джаз."
+      }
+    ]
+  },
+  {
+    "id": "word-entertainment-20270101-classical",
+    "greek": "η κλασική μουσική",
+    "russian": "классическая музыка",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-music"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "κλασική μουσική"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Ακούω κλασική μουσική.",
+        "russian": "Я слушаю классическую музыку."
+      }
+    ]
+  },
+  {
+    "id": "word-entertainment-20270101-cartoons",
+    "greek": "τα κινούμενα σχέδια",
+    "russian": "мультфильмы / анимация",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-cinema"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "plural": "κινούμενα σχέδια"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Τα παιδιά βλέπουν κινούμενα σχέδια.",
+        "russian": "Дети смотрят мультфильмы."
+      }
+    ]
+  },
+  {
+    "id": "word-entertainment-20270101-thriller",
+    "greek": "το θρίλερ",
+    "russian": "триллер",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-cinema"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "singular": "θρίλερ",
+        "plural": "θρίλερ"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Απόψε παίζει ένα θρίλερ.",
+        "russian": "Сегодня вечером показывают триллер."
+      }
+    ]
+  },
+  {
+    "id": "word-entertainment-20270101-social",
+    "greek": "η κοινωνική ταινία",
+    "russian": "фильм на социальную тему",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-cinema"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "κοινωνική ταινία",
+        "plural": "κοινωνικές ταινίες"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Είδαμε μια κοινωνική ταινία.",
+        "russian": "Мы посмотрели фильм на социальную тему."
+      }
+    ]
+  },
+  {
+    "id": "word-entertainment-20270101-drama",
+    "greek": "η δραματική ταινία",
+    "russian": "драматический фильм / драма",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-cinema"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "δραματική ταινία",
+        "plural": "δραματικές ταινίες"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Προτιμώ τις δραματικές ταινίες.",
+        "russian": "Я предпочитаю драматические фильмы."
+      }
+    ]
+  },
+  {
+    "id": "word-entertainment-20270101-historical",
+    "greek": "η ιστορική ταινία",
+    "russian": "исторический фильм",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-cinema"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "ιστορική ταινία",
+        "plural": "ιστορικές ταινίες"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Βλέπουμε μια ιστορική ταινία.",
+        "russian": "Мы смотрим исторический фильм."
+      }
+    ]
+  },
+  {
+    "id": "word-entertainment-20270101-adventure",
+    "greek": "η περιπέτεια",
+    "russian": "приключение / приключенческий фильм",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-cinema"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "περιπέτεια",
+        "plural": "περιπέτειες"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Θέλω να δω μια περιπέτεια.",
+        "russian": "Я хочу посмотреть приключенческий фильм."
+      }
+    ]
+  },
+  {
+    "id": "word-entertainment-20270101-showtimes",
+    "greek": "οι ώρες προβολής",
+    "russian": "время киносеансов",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-cinema"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "plural": "ώρες προβολής"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Κοιτάζω τις ώρες προβολής.",
+        "russian": "Я смотрю время сеансов."
+      }
+    ]
+  },
+  {
+    "id": "word-entertainment-20270101-openair",
+    "greek": "ο θερινός κινηματογράφος",
+    "russian": "летний кинотеатр под открытым небом",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-cinema"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "masculine",
+        "singular": "θερινός κινηματογράφος",
+        "plural": "θερινοί κινηματογράφοι"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Το καλοκαίρι πάμε σε θερινό κινηματογράφο.",
+        "russian": "Летом мы ходим в летний кинотеатр."
+      }
+    ]
+  },
+  {
+    "id": "word-entertainment-20270101-bouzoukia",
+    "greek": "τα μπουζούκια",
+    "russian": "заведения с живой греческой народной музыкой",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-music"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "plural": "μπουζούκια"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Πηγαίνουν στα μπουζούκια το Σάββατο.",
+        "russian": "В субботу они идут в заведение с живой греческой музыкой."
+      }
+    ],
+    "note": "В этом значении употребляется во множественном числе. Το μπουζούκι также означает музыкальный инструмент бузуки."
+  },
+  {
+    "id": "word-entertainment-20270101-screening",
+    "greek": "η προβολή",
+    "russian": "показ / киносеанс",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-cinema"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "προβολή",
+        "plural": "προβολές"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Η προβολή αρχίζει στις εννέα.",
+        "russian": "Киносеанс начинается в девять."
+      }
+    ]
+  },
+  {
+    "id": "word-entertainment-20270101-booking",
+    "greek": "η κράτηση",
+    "russian": "бронирование / бронь",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-tickets"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "κράτηση",
+        "plural": "κρατήσεις"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Έχω κάνει κράτηση για δύο άτομα.",
+        "russian": "Я забронировал(а) место для двух человек."
+      }
+    ]
+  },
+  {
+    "id": "word-entertainment-20270101-show",
+    "greek": "η παράσταση",
+    "russian": "спектакль / представление",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-theatre"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "παράσταση",
+        "plural": "παραστάσεις"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Η παράσταση αρχίζει στις οκτώ.",
+        "russian": "Спектакль начинается в восемь."
+      }
+    ]
+  },
+  {
+    "id": "word-entertainment-20270101-horror",
+    "greek": "η ταινία τρόμου",
+    "russian": "фильм ужасов",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-cinema"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "ταινία τρόμου",
+        "plural": "ταινίες τρόμου"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Δεν βλέπω ταινίες τρόμου.",
+        "russian": "Я не смотрю фильмы ужасов."
+      }
+    ]
+  },
+  {
+    "id": "word-entertainment-20270101-comedy",
+    "greek": "η κωμωδία",
+    "russian": "комедия",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-cinema"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "κωμωδία",
+        "plural": "κωμωδίες"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Βλέπουμε μια κωμωδία.",
+        "russian": "Мы смотрим комедию."
+      }
+    ]
+  },
+  {
+    "id": "word-entertainment-20270101-cinema",
+    "greek": "ο κινηματογράφος / το σινεμά",
+    "russian": "кино / кинотеатр",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-cinema"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "masculine",
+        "singular": "κινηματογράφος",
+        "plural": "κινηματογράφοι"
+      },
+      {
+        "key": "cinema",
+        "gender": "neuter",
+        "singular": "σινεμά",
+        "plural": "σινεμά"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Πάμε στον κινηματογράφο απόψε.",
+        "russian": "Сегодня вечером мы идём в кино."
+      }
+    ],
+    "note": "Σινεμά — разговорное название кино и кинотеатра; κινηματογράφος — кинотеатр и кинематограф."
+  },
+  {
+    "id": "word-entertainment-20270101-fun",
+    "greek": "η διασκέδαση",
+    "russian": "развлечение / веселье",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-music"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "διασκέδαση",
+        "plural": "διασκεδάσεις"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Η διασκέδαση αρχίζει το βράδυ.",
+        "russian": "Развлечение начинается вечером."
+      }
+    ]
+  },
+  {
     "id": "word-lesson-20261231-topikos",
     "greek": "τοπικός / τοπική / τοπικό",
     "russian": "местный / местная / местное",
@@ -8,7 +732,7 @@
     "collectionIds": [
       "other-description"
     ],
-    "new": true,
+    "new": false,
     "note": "Τοπικός — относящийся к местности; ντόπιος — местный, коренной житель или происходящий отсюда.",
     "examples": [
       {
@@ -34,7 +758,7 @@
         "plural": "γέννες"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Η γέννα του μωρού πήγε καλά.",
@@ -58,7 +782,7 @@
         "singular": "Χριστός"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Τα Χριστούγεννα γιορτάζουμε τη γέννηση του Χριστού.",
@@ -82,7 +806,7 @@
         "singular": "μπάσκετ"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Μου αρέσει το μπάσκετ.",
@@ -106,7 +830,7 @@
         "singular": "εξωτερικό"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Ζει στο εξωτερικό.",
@@ -130,7 +854,7 @@
         "singular": "εσωτερικό"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Μένει στο εσωτερικό της χώρας.",
@@ -155,7 +879,7 @@
         "plural": "ορέξεις"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Έχω όρεξη για φαγητό.",
@@ -180,7 +904,7 @@
         "plural": "διαθέσεις"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Έχω καλή διάθεση σήμερα.",
@@ -205,7 +929,7 @@
         "plural": "κέφια"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Έχω κέφι για βόλτα.",
@@ -229,7 +953,7 @@
         "plural": "Θεοφάνια"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Τα Θεοφάνια λέγονται και Φώτα.",
@@ -254,7 +978,7 @@
         "plural": "Πρωτοχρονιές"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Την Πρωτοχρονιά θα είμαστε στο σπίτι.",
@@ -1643,7 +2367,8 @@
     "topic": "other",
     "partOfSpeech": "noun",
     "collectionIds": [
-      "other-leisure"
+      "other-leisure",
+      "other-music"
     ],
     "nounForms": [
       {
@@ -4727,7 +5452,8 @@
     "topic": "transport",
     "partOfSpeech": "noun",
     "collectionIds": [
-      "transport-vehicles"
+      "transport-vehicles",
+      "other-tickets"
     ],
     "nounForms": [
       {
@@ -5621,7 +6347,8 @@
     "topic": "other",
     "partOfSpeech": "noun",
     "collectionIds": [
-      "other-leisure"
+      "other-leisure",
+      "other-music"
     ],
     "nounForms": [
       {
@@ -5669,7 +6396,8 @@
     "topic": "other",
     "partOfSpeech": "noun",
     "collectionIds": [
-      "other-leisure"
+      "other-leisure",
+      "other-cinema"
     ],
     "nounForms": [
       {
@@ -7693,7 +8421,8 @@
     "topic": "city",
     "partOfSpeech": "noun",
     "collectionIds": [
-      "city-shops"
+      "city-shops",
+      "other-music"
     ],
     "nounForms": [
       {
@@ -16499,7 +17228,8 @@
     "partOfSpeech": "noun",
     "collectionIds": [
       "transport-places",
-      "other-leisure"
+      "other-leisure",
+      "other-theatre"
     ],
     "new": false,
     "nounForms": [

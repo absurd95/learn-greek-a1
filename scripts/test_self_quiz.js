@@ -194,4 +194,9 @@ assert.equal(run("readSavedSets()[0].cardIds.length"), 2);
 assert.equal(run("readSavedSets()[1].cardIds.length"), 1);
 storage.set("greek-a1-saved-sets", "invalid-json");
 assert.equal(run("readSavedSets().length"), 0);
+// The entertainment situation combines themed words and explicitly linked verbs.
+run('state.selectedSituations = new Set(["entertainment"]); state.situationType = "all";');
+assert.ok(run('situationDeck().some(card => card.id === "word-entertainment-20270101-thriller")'));
+assert.ok(run('situationDeck().some(card => card.id === "verb-entertainment-20270101-fun")'));
+assert.ok(run('situationDeck().some(card => card.id === "verb-8d84ba6d0b")'));
 console.log("OK: self assessment, correction, independent sessions, filters, forms, situational phrases and saved sets");
