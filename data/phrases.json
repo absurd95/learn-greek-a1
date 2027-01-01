@@ -1,9 +1,399 @@
 [
   {
+    "id": "phrase-familylesson-20270101-somefilm",
+    "greek": "Να δούμε καμιά ταινία;",
+    "russian": "Посмотрим какой-нибудь фильм?",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Να δούμε καμιά ταινία;",
+        "russian": "Посмотрим какой-нибудь фильм?"
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-somecoffee",
+    "greek": "Πάμε για κανέναν καφέ;",
+    "russian": "Пойдём выпьем кофе?",
+    "new": true,
+    "note": "В предложении κανέναν означает «какой-нибудь».",
+    "examples": [
+      {
+        "greek": "Πάμε για κανέναν καφέ;",
+        "russian": "Пойдём выпьем кофе?"
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-relative",
+    "greek": "Το σπίτι που βλέπεις είναι παλιό.",
+    "russian": "Дом, который ты видишь, старый.",
+    "new": true,
+    "note": "που без ударения — относительное слово «который»; πού с ударением — вопросительное «где / куда».",
+    "examples": [
+      {
+        "greek": "Το σπίτι που βλέπεις είναι παλιό.",
+        "russian": "Дом, который ты видишь, старый."
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-theodorakis",
+    "greek": "Ο Θεοδωράκης",
+    "russian": "Теодоракис",
+    "new": true,
+    "note": "Μίκης Θεοδωράκης — греческий композитор.",
+    "examples": [
+      {
+        "greek": "Ο Θεοδωράκης",
+        "russian": "Теодоракис"
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-hadjidakis",
+    "greek": "Ο Χατζιδάκις",
+    "russian": "Хадзидакис",
+    "new": true,
+    "note": "Μάνος Χατζιδάκις — греческий композитор.",
+    "examples": [
+      {
+        "greek": "Ο Χατζιδάκις",
+        "russian": "Хадзидакис"
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-vre",
+    "greek": "Βρε!",
+    "russian": "Эй! / Ну!",
+    "new": true,
+    "note": "Разговорное обращение; оттенок зависит от интонации и ситуации.",
+    "examples": [
+      {
+        "greek": "Βρε!",
+        "russian": "Эй! / Ну!"
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-joke",
+    "greek": "Κάνω πλάκα.",
+    "russian": "Я шучу.",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Κάνω πλάκα.",
+        "russian": "Я шучу."
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-think",
+    "greek": "Δε νομίζετε;",
+    "russian": "Вам не кажется?",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Δε νομίζετε;",
+        "russian": "Вам не кажется?"
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-leave",
+    "greek": "Λες να φύγουμε;",
+    "russian": "Может, нам уйти?",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Λες να φύγουμε;",
+        "russian": "Может, нам уйти?"
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-listen",
+    "greek": "Να σου πω…",
+    "russian": "Слушай… / Знаешь что…",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Να σου πω…",
+        "russian": "Слушай… / Знаешь что…"
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-perfect",
+    "greek": "Τέλεια!",
+    "russian": "Отлично!",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Τέλεια!",
+        "russian": "Отлично!"
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-agreed",
+    "greek": "Σύμφωνοι!",
+    "russian": "Договорились!",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Σύμφωνοι!",
+        "russian": "Договорились!"
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-maybe",
+    "greek": "Μπορεί να έρθει.",
+    "russian": "Может быть, он / она придёт.",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Μπορεί να έρθει.",
+        "russian": "Может быть, он / она придёт."
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-mood",
+    "greek": "Δεν έχω κέφι.",
+    "russian": "У меня нет настроения.",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Δεν έχω κέφι.",
+        "russian": "У меня нет настроения."
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-everyone",
+    "greek": "Το λέω σε όλους.",
+    "russian": "Я говорю это всем.",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Το λέω σε όλους.",
+        "russian": "Я говорю это всем."
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-friends",
+    "greek": "Έλα μαζί μας.",
+    "russian": "Пойдём с нами.",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Έλα μαζί μας.",
+        "russian": "Пойдём с нами."
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-somenone",
+    "greek": "Κανέναν / κανένα",
+    "russian": "никого / никакого; какого-нибудь",
+    "new": true,
+    "note": "В вопросах и предложениях: κανέναν καφέ — какой-нибудь кофе; с отрицанием δεν — никого / никакого.",
+    "examples": [
+      {
+        "greek": "Κανέναν / κανένα",
+        "russian": "никого / никакого; какого-нибудь"
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-years",
+    "greek": "Πάνω από 25 χρόνια.",
+    "russian": "Больше 25 лет.",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Πάνω από 25 χρόνια.",
+        "russian": "Больше 25 лет."
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-remainder",
+    "greek": "Το υπόλοιπο της ζωής σας.",
+    "russian": "Остаток вашей жизни.",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Το υπόλοιπο της ζωής σας.",
+        "russian": "Остаток вашей жизни."
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-headache",
+    "greek": "Με έπιασε πονοκέφαλος.",
+    "russian": "У меня разболелась голова.",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Με έπιασε πονοκέφαλος.",
+        "russian": "У меня разболелась голова."
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-coffee",
+    "greek": "Πάμε για καφέ;",
+    "russian": "Пойдём выпьем кофе?",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Πάμε για καφέ;",
+        "russian": "Пойдём выпьем кофе?"
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-national",
+    "greek": "Το Εθνικό Θέατρο.",
+    "russian": "Национальный театр.",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Το Εθνικό Θέατρο.",
+        "russian": "Национальный театр."
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-walls",
+    "greek": "Τα μεσαιωνικά ενετικά τείχη.",
+    "russian": "Средневековые венецианские стены.",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Τα μεσαιωνικά ενετικά τείχη.",
+        "russian": "Средневековые венецианские стены."
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-sight",
+    "greek": "Το κύριο αξιοθέατο.",
+    "russian": "Главная достопримечательность.",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Το κύριο αξιοθέατο.",
+        "russian": "Главная достопримечательность."
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-email",
+    "greek": "Ένα επείγον email.",
+    "russian": "Срочное электронное письмо.",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Ένα επείγον email.",
+        "russian": "Срочное электронное письмо."
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-shop",
+    "greek": "Ένα μαγαζί με ρούχα.",
+    "russian": "Магазин одежды.",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Ένα μαγαζί με ρούχα.",
+        "russian": "Магазин одежды."
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-study",
+    "greek": "Σπουδάζω φιλολογία.",
+    "russian": "Я изучаю филологию.",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Σπουδάζω φιλολογία.",
+        "russian": "Я изучаю филологию."
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-example",
+    "greek": "Όπως στο παράδειγμα.",
+    "russian": "Как в примере.",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Όπως στο παράδειγμα.",
+        "russian": "Как в примере."
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-hair",
+    "greek": "Έχει μαύρα μακριά μαλλιά.",
+    "russian": "У него / неё длинные чёрные волосы.",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Έχει μαύρα μακριά μαλλιά.",
+        "russian": "У него / неё длинные чёрные волосы."
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-brown",
+    "greek": "Έχει καστανά μαλλιά και καστανά μάτια.",
+    "russian": "У него / неё каштановые волосы и карие глаза.",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Έχει καστανά μαλλιά και καστανά μάτια.",
+        "russian": "У него / неё каштановые волосы и карие глаза."
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-glasses",
+    "greek": "Φοράω γυαλιά.",
+    "russian": "Я ношу очки.",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Φοράω γυαλιά.",
+        "russian": "Я ношу очки."
+      }
+    ]
+  },
+  {
+    "id": "phrase-familylesson-20270101-married",
+    "greek": "Είναι παντρεμένος με τη θεία μου.",
+    "russian": "Он женат на моей тёте.",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Είναι παντρεμένος με τη θεία μου.",
+        "russian": "Он женат на моей тёте."
+      }
+    ]
+  },
+  {
     "id": "phrase-entertainment-20270101-reserve",
     "greek": "Κάνω κράτηση.",
     "russian": "Я бронирую место / столик.",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Κάνω κράτηση.",
@@ -15,7 +405,7 @@
     "id": "phrase-entertainment-20270101-goodtime",
     "greek": "Καλή διασκέδαση! / Καλά να περάσετε!",
     "russian": "Приятного отдыха! / Хорошо вам провести время!",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Καλή διασκέδαση! / Καλά να περάσετε!",
@@ -27,7 +417,7 @@
     "id": "phrase-entertainment-20270101-usually",
     "greek": "Πώς διασκεδάζεις συνήθως;",
     "russian": "Как ты обычно развлекаешься?",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Πώς διασκεδάζεις συνήθως;",
@@ -39,7 +429,7 @@
     "id": "phrase-entertainment-20270101-like",
     "greek": "Μου αρέσει η μουσική.",
     "russian": "Мне нравится музыка.",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Μου αρέσει η μουσική.",
@@ -51,7 +441,7 @@
     "id": "phrase-entertainment-20270101-playing",
     "greek": "Τι παίζει στο σινεμά;",
     "russian": "Что идёт в кино?",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Τι παίζει στο σινεμά;",
@@ -63,7 +453,7 @@
     "id": "phrase-entertainment-20270101-theatre",
     "greek": "Πάμε στο θέατρο;",
     "russian": "Пойдём в театр?",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Πάμε στο θέατρο;",
@@ -75,7 +465,7 @@
     "id": "phrase-entertainment-20270101-suggest",
     "greek": "Θέλετε να δούμε καμιά ταινία;",
     "russian": "Хотите посмотреть какой-нибудь фильм?",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Θέλετε να δούμε καμιά ταινία;",
@@ -87,7 +477,7 @@
     "id": "phrase-entertainment-20270101-watch",
     "greek": "Βλέπω μια ταινία.",
     "russian": "Я смотрю фильм.",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Βλέπω μια ταινία.",
@@ -99,7 +489,7 @@
     "id": "phrase-entertainment-20270101-listen",
     "greek": "Ακούω μουσική.",
     "russian": "Я слушаю музыку.",
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Ακούω μουσική.",

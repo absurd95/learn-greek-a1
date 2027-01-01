@@ -1,5 +1,923 @@
 [
   {
+    "id": "word-familylesson-20270101-remainder",
+    "greek": "το υπόλοιπο",
+    "russian": "остаток / оставшаяся часть",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-quantity"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "singular": "υπόλοιπο",
+        "plural": "υπόλοιπα"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Το υπόλοιπο της ζωής σας.",
+        "russian": "Остаток вашей жизни."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-greekmusic",
+    "greek": "η ελληνική μουσική",
+    "russian": "греческая музыка",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-music"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "ελληνική μουσική"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Μου αρέσει η ελληνική μουσική.",
+        "russian": "Мне нравится греческая музыка."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-known",
+    "greek": "γνωστός / γνωστή / γνωστό",
+    "russian": "известный / знакомый",
+    "topic": "people",
+    "partOfSpeech": "adjective",
+    "collectionIds": [
+      "people-appearance"
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Είναι γνωστός μουσικός.",
+        "russian": "Он известный музыкант."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-wonderful",
+    "greek": "υπέροχος / υπέροχη / υπέροχο",
+    "russian": "прекрасный / замечательный",
+    "topic": "other",
+    "partOfSpeech": "adjective",
+    "collectionIds": [
+      "other-description"
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Η εκδρομή ήταν υπέροχη.",
+        "russian": "Поездка была замечательной."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-venetian",
+    "greek": "ενετικός / ενετική / ενετικό",
+    "russian": "венецианский",
+    "topic": "city",
+    "partOfSpeech": "adjective",
+    "collectionIds": [
+      "transport-places"
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Τα ενετικά τείχη είναι παλιά.",
+        "russian": "Венецианские стены старые."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-medieval",
+    "greek": "μεσαιωνικός / μεσαιωνική / μεσαιωνικό",
+    "russian": "средневековый",
+    "topic": "city",
+    "partOfSpeech": "adjective",
+    "collectionIds": [
+      "transport-places"
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Βλέπουμε τα μεσαιωνικά τείχη.",
+        "russian": "Мы видим средневековые стены."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-urgent",
+    "greek": "επείγων / επείγουσα / επείγον",
+    "russian": "срочный / срочная / срочное",
+    "topic": "work",
+    "partOfSpeech": "adjective",
+    "collectionIds": [
+      "work-business"
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Έχω ένα επείγον μήνυμα.",
+        "russian": "У меня срочное сообщение."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-agreed",
+    "greek": "σύμφωνος / σύμφωνη / σύμφωνο",
+    "russian": "согласный / согласная / согласное",
+    "topic": "people",
+    "partOfSpeech": "adjective",
+    "collectionIds": [
+      "people-family"
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Είμαι σύμφωνη.",
+        "russian": "Я согласна."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-careful",
+    "greek": "προσεκτικός / προσεκτική / προσεκτικό",
+    "russian": "внимательный / осторожный",
+    "topic": "people",
+    "partOfSpeech": "adjective",
+    "collectionIds": [
+      "people-appearance"
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Να είσαι προσεκτικός.",
+        "russian": "Будь осторожен."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-friendly",
+    "greek": "φιλικός / φιλική / φιλικό",
+    "russian": "дружелюбный / дружелюбная / дружелюбное",
+    "topic": "people",
+    "partOfSpeech": "adjective",
+    "collectionIds": [
+      "people-appearance"
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Ο γείτονας είναι φιλικός.",
+        "russian": "Сосед дружелюбный."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-polite",
+    "greek": "ευγενικός / ευγενική / ευγενικό",
+    "russian": "вежливый / вежливая / вежливое",
+    "topic": "people",
+    "partOfSpeech": "adjective",
+    "collectionIds": [
+      "people-appearance"
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Είναι πολύ ευγενική.",
+        "russian": "Она очень вежливая."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-bald",
+    "greek": "φαλακρός / φαλακρή / φαλακρό",
+    "russian": "лысый / лысая / лысое",
+    "topic": "people",
+    "partOfSpeech": "adjective",
+    "collectionIds": [
+      "people-appearance"
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Είναι φαλακρός.",
+        "russian": "Он лысый."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-dream",
+    "greek": "το όνειρο",
+    "russian": "мечта / сон",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-abstract"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "singular": "όνειρο",
+        "plural": "όνειρα"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Αυτό είναι το όνειρό της.",
+        "russian": "Это её мечта."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-truth",
+    "greek": "η αλήθεια",
+    "russian": "правда / истина",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-abstract"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "αλήθεια",
+        "plural": "αλήθειες"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Λέω την αλήθεια.",
+        "russian": "Я говорю правду."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-headache",
+    "greek": "ο πονοκέφαλος",
+    "russian": "головная боль",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-abstract"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "masculine",
+        "singular": "πονοκέφαλος",
+        "plural": "πονοκέφαλοι"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Με έπιασε πονοκέφαλος.",
+        "russian": "У меня разболелась голова."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-experience",
+    "greek": "η εμπειρία",
+    "russian": "опыт / впечатление",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-abstract"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "εμπειρία",
+        "plural": "εμπειρίες"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Ήταν μια ωραία εμπειρία.",
+        "russian": "Это было приятное впечатление."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-freetime",
+    "greek": "ο ελεύθερος χρόνος",
+    "russian": "свободное время",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-leisure"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "masculine",
+        "singular": "ελεύθερος χρόνος"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Τι κάνεις στον ελεύθερο χρόνο σου;",
+        "russian": "Что ты делаешь в свободное время?"
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-life",
+    "greek": "η καθημερινή ζωή",
+    "russian": "повседневная жизнь",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-abstract"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "καθημερινή ζωή"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Μιλάμε για την καθημερινή ζωή.",
+        "russian": "Мы говорим о повседневной жизни."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-storm",
+    "greek": "η καταιγίδα",
+    "russian": "гроза / сильный ливень",
+    "topic": "nature",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "nature-weather"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "καταιγίδα",
+        "plural": "καταιγίδες"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Έρχεται καταιγίδα.",
+        "russian": "Приближается гроза."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-tavern",
+    "greek": "το ταβερνάκι",
+    "russian": "небольшая таверна",
+    "topic": "food",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "food-meals"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "singular": "ταβερνάκι",
+        "plural": "ταβερνάκια"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Τρώμε σε ένα ταβερνάκι.",
+        "russian": "Мы едим в небольшой таверне."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-rebetika",
+    "greek": "τα ρεμπέτικα",
+    "russian": "песни в стиле рембетика",
+    "topic": "other",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "other-music"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "plural": "ρεμπέτικα"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Ακούω ρεμπέτικα.",
+        "russian": "Я слушаю песни в стиле рембетика."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-aphrodite",
+    "greek": "η Αφροδίτη",
+    "russian": "Афродита",
+    "topic": "people",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "people-family"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "Αφροδίτη"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Η Αφροδίτη είναι θεά.",
+        "russian": "Афродита — богиня."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-ioannina",
+    "greek": "τα Ιωάννινα / τα Γιάννενα",
+    "russian": "Янина",
+    "topic": "city",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "transport-places"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "plural": "Ιωάννινα"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Τα Ιωάννινα λέγονται και Γιάννενα.",
+        "russian": "Янину также называют Яннена."
+      }
+    ],
+    "note": "Также распространено название τα Γιάννενα."
+  },
+  {
+    "id": "word-familylesson-20270101-corfu",
+    "greek": "η Κέρκυρα",
+    "russian": "Корфу",
+    "topic": "transport",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "transport-holiday"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "Κέρκυρα"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Η Κέρκυρα είναι νησί.",
+        "russian": "Корфу — остров."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-nicosia",
+    "greek": "η Λευκωσία",
+    "russian": "Никосия",
+    "topic": "city",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "transport-places"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "Λευκωσία"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Η Λευκωσία είναι στην Κύπρο.",
+        "russian": "Никосия находится на Кипре."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-walls",
+    "greek": "το τείχος / τα τείχη",
+    "russian": "крепостная стена / крепостные стены",
+    "topic": "city",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "transport-places"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "singular": "τείχος",
+        "plural": "τείχη"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Τα ενετικά τείχη είναι παλιά.",
+        "russian": "Венецианские стены старые."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-sight",
+    "greek": "το αξιοθέατο",
+    "russian": "достопримечательность",
+    "topic": "transport",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "transport-holiday"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "singular": "αξιοθέατο",
+        "plural": "αξιοθέατα"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Επισκεπτόμαστε τα αξιοθέατα.",
+        "russian": "Мы посещаем достопримечательности."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-place",
+    "greek": "ο τόπος",
+    "russian": "место / край",
+    "topic": "city",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "transport-places"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "masculine",
+        "singular": "τόπος",
+        "plural": "τόποι"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Αυτός ο τόπος είναι όμορφος.",
+        "russian": "Это место красивое."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-capital",
+    "greek": "η πρωτεύουσα",
+    "russian": "столица",
+    "topic": "city",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "transport-places"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "πρωτεύουσα",
+        "plural": "πρωτεύουσες"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Η Λευκωσία είναι η πρωτεύουσα της Κύπρου.",
+        "russian": "Никосия — столица Кипра."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-example",
+    "greek": "το παράδειγμα",
+    "russian": "пример",
+    "topic": "education",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "education-study"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "singular": "παράδειγμα",
+        "plural": "παραδείγματα"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Γράψε όπως στο παράδειγμα.",
+        "russian": "Напиши как в примере."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-philology",
+    "greek": "η φιλολογία",
+    "russian": "филология",
+    "topic": "education",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "education-study"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "φιλολογία"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Σπουδάζει φιλολογία.",
+        "russian": "Он / она изучает филологию."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-assignment",
+    "greek": "η εργασία",
+    "russian": "работа / учебное задание",
+    "topic": "education",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "education-study"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "εργασία",
+        "plural": "εργασίες"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Τελειώνω την εργασία μου.",
+        "russian": "Я заканчиваю свою работу."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-revision",
+    "greek": "η επανάληψη",
+    "russian": "повторение материала",
+    "topic": "education",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "education-study"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "επανάληψη",
+        "plural": "επαναλήψεις"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Κάνω επανάληψη πριν από τις εξετάσεις.",
+        "russian": "Я повторяю материал перед экзаменами."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-dialogue",
+    "greek": "ο διάλογος",
+    "russian": "диалог",
+    "topic": "education",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "education-study"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "masculine",
+        "singular": "διάλογος",
+        "plural": "διάλογοι"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Διαβάζουμε τον διάλογο.",
+        "russian": "Мы читаем диалог."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-primary",
+    "greek": "το δημοτικό σχολείο",
+    "russian": "начальная школа",
+    "topic": "education",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "education-study"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "singular": "δημοτικό σχολείο",
+        "plural": "δημοτικά σχολεία"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Το παιδί πηγαίνει στο δημοτικό σχολείο.",
+        "russian": "Ребёнок ходит в начальную школу."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-eye",
+    "greek": "το μάτι / τα μάτια",
+    "russian": "глаз / глаза",
+    "topic": "people",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "people-appearance"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "singular": "μάτι",
+        "plural": "μάτια"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Έχει καστανά μάτια.",
+        "russian": "У него / неё карие глаза."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-beard",
+    "greek": "τα γένια",
+    "russian": "борода / растительность на лице",
+    "topic": "people",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "people-appearance"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "neuter",
+        "plural": "γένια"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Έχει γένια.",
+        "russian": "У него есть борода."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-goddess",
+    "greek": "η θεά",
+    "russian": "богиня",
+    "topic": "people",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "people-family"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "θεά",
+        "plural": "θεές"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Η Αφροδίτη είναι θεά.",
+        "russian": "Афродита — богиня."
+      }
+    ]
+  },
+  {
+    "id": "word-familylesson-20270101-brother",
+    "greek": "ο αδελφός / ο αδερφός",
+    "russian": "брат",
+    "topic": "people",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "people-family"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "masculine",
+        "singular": "αδελφός",
+        "plural": "αδελφοί"
+      },
+      {
+        "key": "variant",
+        "gender": "masculine",
+        "singular": "αδερφός",
+        "plural": "αδερφοί"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Ο αδερφός μου είναι μικρότερος.",
+        "russian": "Мой брат младше."
+      }
+    ],
+    "note": "Αδερφός — распространённый вариант αδελφός; ο μικρότερος αδερφός — младший брат."
+  },
+  {
+    "id": "word-familylesson-20270101-aunt",
+    "greek": "η θεία",
+    "russian": "тётя",
+    "topic": "people",
+    "partOfSpeech": "noun",
+    "collectionIds": [
+      "people-family"
+    ],
+    "nounForms": [
+      {
+        "key": "main",
+        "gender": "feminine",
+        "singular": "θεία",
+        "plural": "θείες"
+      }
+    ],
+    "new": true,
+    "examples": [
+      {
+        "greek": "Η θεία μου μένει στην Κύπρο.",
+        "russian": "Моя тётя живёт на Кипре."
+      }
+    ]
+  },
+  {
     "id": "word-entertainment-20270101-reduced",
     "greek": "το μειωμένο εισιτήριο",
     "russian": "льготный билет",
@@ -16,7 +934,7 @@
         "plural": "μειωμένα εισιτήρια"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Δικαιούμαι μειωμένο εισιτήριο.",
@@ -41,7 +959,7 @@
         "plural": "κανονικά εισιτήρια"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Θέλω ένα κανονικό εισιτήριο.",
@@ -66,7 +984,7 @@
         "plural": "βραδινές παραστάσεις"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Η βραδινή παράσταση αρχίζει στις εννέα.",
@@ -91,7 +1009,7 @@
         "plural": "απογευματινές παραστάσεις"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Θα δούμε την απογευματινή παράσταση.",
@@ -116,7 +1034,7 @@
         "plural": "κέντρα διασκέδασης"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Δουλεύει σε κέντρο διασκέδασης.",
@@ -141,7 +1059,7 @@
         "plural": "ταβέρνες με ζωντανή μουσική"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Φάγαμε σε μια ταβέρνα με ζωντανή μουσική.",
@@ -165,7 +1083,7 @@
         "singular": "έντεχνη μουσική"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Ακούει έντεχνη μουσική.",
@@ -189,7 +1107,7 @@
         "singular": "λαϊκή μουσική"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Της αρέσει η λαϊκή μουσική.",
@@ -214,7 +1132,7 @@
         "singular": "παραδοσιακή μουσική"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Ακούμε παραδοσιακή μουσική.",
@@ -238,7 +1156,7 @@
         "singular": "ποπ μουσική"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Προτιμά την ποπ μουσική.",
@@ -262,7 +1180,7 @@
         "singular": "ροκ μουσική"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Ακούνε ροκ μουσική.",
@@ -286,7 +1204,7 @@
         "singular": "τζαζ μουσική"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Μου αρέσει η τζαζ μουσική.",
@@ -310,7 +1228,7 @@
         "singular": "κλασική μουσική"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Ακούω κλασική μουσική.",
@@ -334,7 +1252,7 @@
         "plural": "κινούμενα σχέδια"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Τα παιδιά βλέπουν κινούμενα σχέδια.",
@@ -359,7 +1277,7 @@
         "plural": "θρίλερ"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Απόψε παίζει ένα θρίλερ.",
@@ -384,7 +1302,7 @@
         "plural": "κοινωνικές ταινίες"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Είδαμε μια κοινωνική ταινία.",
@@ -409,7 +1327,7 @@
         "plural": "δραματικές ταινίες"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Προτιμώ τις δραματικές ταινίες.",
@@ -434,7 +1352,7 @@
         "plural": "ιστορικές ταινίες"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Βλέπουμε μια ιστορική ταινία.",
@@ -459,7 +1377,7 @@
         "plural": "περιπέτειες"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Θέλω να δω μια περιπέτεια.",
@@ -483,7 +1401,7 @@
         "plural": "ώρες προβολής"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Κοιτάζω τις ώρες προβολής.",
@@ -508,7 +1426,7 @@
         "plural": "θερινοί κινηματογράφοι"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Το καλοκαίρι πάμε σε θερινό κινηματογράφο.",
@@ -518,8 +1436,8 @@
   },
   {
     "id": "word-entertainment-20270101-bouzoukia",
-    "greek": "τα μπουζούκια",
-    "russian": "заведения с живой греческой народной музыкой",
+    "greek": "το μπουζούκι / τα μπουζούκια",
+    "russian": "бузуки (инструмент) / заведения с живой греческой музыкой",
     "topic": "other",
     "partOfSpeech": "noun",
     "collectionIds": [
@@ -529,17 +1447,18 @@
       {
         "key": "main",
         "gender": "neuter",
-        "plural": "μπουζούκια"
+        "plural": "μπουζούκια",
+        "singular": "μπουζούκι"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Πηγαίνουν στα μπουζούκια το Σάββατο.",
         "russian": "В субботу они идут в заведение с живой греческой музыкой."
       }
     ],
-    "note": "В этом значении употребляется во множественном числе. Το μπουζούκι также означает музыкальный инструмент бузуки."
+    "note": "Τα μπουζούκια — заведения с живой греческой народной музыкой. Το μπουζούκι — инструмент бузуки."
   },
   {
     "id": "word-entertainment-20270101-screening",
@@ -558,7 +1477,7 @@
         "plural": "προβολές"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Η προβολή αρχίζει στις εννέα.",
@@ -583,7 +1502,7 @@
         "plural": "κρατήσεις"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Έχω κάνει κράτηση για δύο άτομα.",
@@ -608,7 +1527,7 @@
         "plural": "παραστάσεις"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Η παράσταση αρχίζει στις οκτώ.",
@@ -633,7 +1552,7 @@
         "plural": "ταινίες τρόμου"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Δεν βλέπω ταινίες τρόμου.",
@@ -658,7 +1577,7 @@
         "plural": "κωμωδίες"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Βλέπουμε μια κωμωδία.",
@@ -689,7 +1608,7 @@
         "plural": "σινεμά"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Πάμε στον κινηματογράφο απόψε.",
@@ -715,7 +1634,7 @@
         "plural": "διασκεδάσεις"
       }
     ],
-    "new": true,
+    "new": false,
     "examples": [
       {
         "greek": "Η διασκέδαση αρχίζει το βράδυ.",
@@ -4753,7 +5672,7 @@
     "id": "word-20261107014",
     "greek": "μοντέρνος / μοντέρνα / μοντέρνο",
     "russian": "современный / современная / современное",
-    "note": "Τα μοντέρνα έπιπλα — современная мебель.",
+    "note": "Τα μοντέρνα έπιπλα — современная мебель. О человеке: современный, стильный.",
     "new": false,
     "topic": "other",
     "partOfSpeech": "adjective",
@@ -5563,7 +6482,8 @@
         "greek": "Μένω κοντά στο κέντρο της πόλης.",
         "russian": "Я живу недалеко от центра города."
       }
-    ]
+    ],
+    "note": "Το κέντρο της πόλης — центр города."
   },
   {
     "id": "word-92ff5fd84a",

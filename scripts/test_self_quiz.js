@@ -199,4 +199,8 @@ run('state.selectedSituations = new Set(["entertainment"]); state.situationType 
 assert.ok(run('situationDeck().some(card => card.id === "word-entertainment-20270101-thriller")'));
 assert.ok(run('situationDeck().some(card => card.id === "verb-entertainment-20270101-fun")'));
 assert.ok(run('situationDeck().some(card => card.id === "verb-8d84ba6d0b")'));
+// Family vocabulary appears in the existing meeting situation through its collection.
+run('state.selectedSituations = new Set(["meeting"]); state.situationType = "all";');
+assert.ok(run('situationDeck().some(card => card.id === "word-familylesson-20270101-brother")'));
+assert.ok(run('situationDeck().some(card => card.id === "word-familylesson-20270101-aunt")'));
 console.log("OK: self assessment, correction, independent sessions, filters, forms, situational phrases and saved sets");

@@ -1,5 +1,101 @@
 [
   {
+    "id": "adverb-familylesson-20270101-above",
+    "greek": "πάνω",
+    "russian": "наверху / сверху / вверх",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Το βιβλίο είναι πάνω στο τραπέζι.",
+        "russian": "Книга лежит на столе."
+      }
+    ]
+  },
+  {
+    "id": "adverb-familylesson-20270101-better",
+    "greek": "καλύτερα",
+    "russian": "лучше",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Σήμερα νιώθω καλύτερα.",
+        "russian": "Сегодня я чувствую себя лучше."
+      }
+    ]
+  },
+  {
+    "id": "adverb-familylesson-20270101-parallel",
+    "greek": "παράλληλα",
+    "russian": "одновременно / параллельно",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Παράλληλα δουλεύει και σπουδάζει.",
+        "russian": "Он / она одновременно работает и учится."
+      }
+    ]
+  },
+  {
+    "id": "adverb-familylesson-20270101-first",
+    "greek": "πρώτα",
+    "russian": "сначала / прежде всего",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Πρώτα διαβάζω και μετά βγαίνω.",
+        "russian": "Сначала я читаю, а потом выхожу."
+      }
+    ]
+  },
+  {
+    "id": "adverb-familylesson-20270101-quickly",
+    "greek": "γρήγορα",
+    "russian": "быстро",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Περπατάει γρήγορα.",
+        "russian": "Он / она идёт быстро."
+      }
+    ]
+  },
+  {
+    "id": "adverb-familylesson-20270101-allyear",
+    "greek": "όλο τον χρόνο",
+    "russian": "круглый год",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Το κατάστημα είναι ανοιχτό όλο τον χρόνο.",
+        "russian": "Магазин открыт круглый год."
+      }
+    ]
+  },
+  {
+    "id": "adverb-familylesson-20270101-nexttime",
+    "greek": "την άλλη φορά",
+    "russian": "в следующий раз",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Την άλλη φορά θα έρθω μαζί σας.",
+        "russian": "В следующий раз я приду с вами."
+      }
+    ]
+  },
+  {
+    "id": "adverb-familylesson-20270101-soon",
+    "greek": "σε λίγο",
+    "russian": "немного позже / через некоторое время",
+    "new": true,
+    "examples": [
+      {
+        "greek": "Θα έρθω σε λίγο.",
+        "russian": "Я приду немного позже."
+      }
+    ]
+  },
+  {
     "id": "adverb-20261202l1",
     "greek": "σαν",
     "russian": "как / словно",
